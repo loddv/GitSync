@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'package:GitSync/api/manager/git_manager.dart';
 import 'package:GitSync/api/manager/settings_manager.dart';
 import 'package:GitSync/api/manager/storage.dart';
-import 'package:GitSync/ui/dialog/unlock_premium.dart' as UnlockPremiumDialog show showDialog;
+import 'package:GitSync/global.dart';
+import 'package:GitSync/ui/page/unlock_premium.dart';
 import 'package:GitSync/ui/page/code_editor.dart';
+import 'package:GitSync/ui/page/image_viewer.dart';
+import 'package:collection/collection.dart';
 import 'package:cryptography/cryptography.dart';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -16,7 +18,10 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:GitSync/api/logger.dart';
 import 'package:GitSync/constant/strings.dart';
@@ -25,15 +30,32 @@ import 'package:ios_document_picker/ios_document_picker.dart';
 import 'package:ios_document_picker/types.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:GitSync/global.dart';
-import '../constant/colors.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:GitSync/providers/riverpod_providers.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../constant/dimens.dart';
+import '../ui/dialog/create_repository.dart' as CreateRepositoryDialog;
+import '../ui/dialog/obisidian_git_found.dart' as ObsidianGitFoundDialog;
 import '../ui/dialog/submodules_found.dart' as SubmodulesFoundDialog;
+import 'package:GitSync/api/manager/auth/git_provider_manager.dart';
+import 'package:GitSync/type/git_provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:workmanager/workmanager.dart';
 
 const int mergeConflictNotificationId = 1758;
 Map<String, Timer> debounceTimers = {};
 Map<String, VoidCallback> _callbacks = {};
+
+class BetterOrientationBuilder extends StatelessWidget {
+  const BetterOrientationBuilder({super.key, required this.builder});
+
+  final OrientationWidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) {
+    return builder(context, MediaQuery.of(context).orientation);
+  }
+}
 
 Future<void> initAsync(Future<void> Function() fn) async {
   await Future.delayed(Duration.zero, fn);
@@ -66,10 +88,19 @@ Future<bool> requestStoragePerm([bool request = true]) async {
   return false;
 }
 
-Widget? getBackButton(BuildContext context, Function() onPressed) => IconButton(
+Widget getBackButton(BuildContext context, Function() onPressed) => IconButton(
   onPressed: onPressed,
-  icon: FaIcon(FontAwesomeIcons.arrowLeft, color: primaryLight, size: textLG, semanticLabel: t.backLabel),
+  icon: FaIcon(FontAwesomeIcons.arrowLeft, color: context.colours.primaryLight, size: textLG, semanticLabel: context.t.backLabel),
 );
+
+Widget getOpenInBrowserButton(String? url) => url == null
+    ? const SizedBox.shrink()
+    : IconButton(
+        onPressed: () => launchUrl(Uri.parse(url)),
+        icon: Builder(
+          builder: (context) => FaIcon(FontAwesomeIcons.arrowUpRightFromSquare, color: context.colours.primaryLight, size: textMD, semanticLabel: context.t.launchInBrowser),
+        ),
+      );
 
 void debounce(String index, int milliseconds, VoidCallback callback) {
   debounceTimers[index]?.cancel();
@@ -92,32 +123,41 @@ String formatBytes(int? bytes, [int precision = 2]) {
   return '$formattedSize ${['B', 'KB', 'MB', 'GB', 'TB'][base]}';
 }
 
-Future<void> openLogViewer(BuildContext context) async {
+Future<void> openLogViewer(BuildContext context, {List<(String, String)>? deviceInfoEntries}) async {
+  final t = context.t;
   final Directory dir = await getTemporaryDirectory();
   final logsDir = Directory("${dir.path}/logs");
 
-  final logFiles = <File>[];
+  List<File> logFiles = <File>[];
   if (logsDir.existsSync()) {
     logFiles.addAll(logsDir.listSync().whereType<File>().where((f) => RegExp(r'log_(\d+)\.log$').hasMatch(f.path)));
-  }
-
-  File logFile;
-  if (logFiles.isEmpty) {
-    logFile = File("${logsDir.path}/log_0.log");
   } else {
-    // pick file with largest numeric suffix
-    final fileWithMax = logFiles.reduce((a, b) {
-      final ma = RegExp(r'log_(\d+)\.log$').firstMatch(a.path)!.group(1)!;
-      final mb = RegExp(r'log_(\d+)\.log$').firstMatch(b.path)!.group(1)!;
-      final ia = int.parse(ma);
-      final ib = int.parse(mb);
-      return ia >= ib ? a : b;
-    });
-    logFile = File(fileWithMax.path);
+    Fluttertoast.showToast(msg: t.noLogFilesFound, toastLength: Toast.LENGTH_SHORT, gravity: null);
+    return;
   }
 
-  print("Using log file: ${logFile.path}");
-  await Navigator.of(context).push(createCodeEditorRoute(logFile.path, logs: true));
+  if (logFiles.isEmpty) {
+    logFiles = [File("${logsDir.path}/log_0.log")];
+  }
+
+  if (!logFiles[0].existsSync()) {
+    Fluttertoast.showToast(msg: t.noLogFilesFound, toastLength: Toast.LENGTH_SHORT, gravity: null);
+    return;
+  }
+
+  await Navigator.of(context).push(
+    createCodeEditorRoute(
+      logFiles
+          .map((logFile) => logFile.path)
+          .sorted(
+            (a, b) =>
+                (int.tryParse(b.split("log_").last.replaceAll(".log", "")) ?? 0) - (int.tryParse(a.split("log_").last.replaceAll(".log", "")) ?? 0),
+          )
+          .toList(),
+      type: EditorType.LOGS,
+      deviceInfoEntries: deviceInfoEntries,
+    ),
+  );
 }
 
 Future<void> sendMergeConflictNotification() async {
@@ -142,9 +182,71 @@ Future<bool> hasNetworkConnection() async {
   return (await Connectivity().checkConnectivity())[0] != ConnectivityResult.none;
 }
 
-Future<T?> returnWhenOffline<T>(Future<T> Function() callback) async {
-  return (await Connectivity().checkConnectivity())[0] == ConnectivityResult.none ? callback() : null;
+Future<void> showNetworkMessage(String message) async {
+  if (Platform.isIOS) {
+    final active = await Logger.notificationsPlugin.getActiveNotifications();
+    final alreadyShowing = active.any((n) => n.id == networkRetryNotificationId);
+    final darwinDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBanner: true,
+      presentList: true,
+      presentBadge: false,
+      presentSound: !alreadyShowing,
+    );
+    await Logger.notificationsPlugin.show(
+      networkRetryNotificationId,
+      appName,
+      message,
+      NotificationDetails(iOS: darwinDetails),
+    );
+  } else {
+    await Fluttertoast.showToast(msg: message, toastLength: Toast.LENGTH_LONG, gravity: null);
+  }
 }
+
+Future<bool> handleIfNetworkError(Object e, LogType retryKey, Map<String, dynamic>? retryEvent, {bool schedule = true}) async {
+  final msg = e is AnyhowException ? e.message : e.toString();
+  final s = gitSyncService.s;
+  final retryCount = retryEvent?["retryCount"] as int? ?? 0;
+  if (GitManager.isNetworkStallError(msg)) {
+    await showNetworkMessage(schedule ? s.networkStallRetry : s.networkStallManual);
+    if (schedule) scheduleNetworkRetryOp(retryKey, retryEvent, retryCount: retryCount + 1);
+    return true;
+  }
+  if (GitManager.isDnsErrorOnKnownHost(msg)) {
+    await showNetworkMessage(schedule ? s.networkUnavailableRetry : s.networkUnavailableManual);
+    if (schedule) scheduleNetworkRetryOp(retryKey, retryEvent, retryCount: retryCount + 1);
+    return true;
+  }
+  if (GitManager.isNetworkUnavailableError(msg) && !await hasNetworkConnection()) {
+    await showNetworkMessage(schedule ? s.networkUnavailableRetry : s.networkUnavailableManual);
+    if (schedule) scheduleNetworkRetryOp(retryKey, retryEvent, retryCount: retryCount + 1);
+    return true;
+  }
+  return false;
+}
+
+void scheduleNetworkRetryOp(LogType operation, Map<String, dynamic>? event, {int retryCount = 0}) {
+  const maxRetries = 5;
+  if (retryCount >= maxRetries) return;
+
+  final repoTag = event?["repoman_repoIndex"] ?? event?["repomanRepoindex"] ?? '';
+  final uniqueName = "$networkRetrySyncKey${operation.name}_$repoTag";
+  final delay = Duration(seconds: 30 * math.pow(2, retryCount).toInt());
+  Workmanager().registerOneOffTask(
+    uniqueName,
+    uniqueName,
+    inputData: {
+      "operation": operation.name,
+      "event": jsonEncode(event ?? const {}),
+      "retryCount": retryCount,
+    },
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+    initialDelay: delay,
+    constraints: Constraints(networkType: NetworkType.connected),
+  );
+}
+
 
 Future<String?> pickDirectory() async {
   try {
@@ -168,9 +270,217 @@ Future<String?> pickDirectory() async {
   return null;
 }
 
-Future<void> setGitDirPathGetSubmodules(BuildContext context, String dir) async {
+String getDirectoryNameFromCloneUrl(String cloneUrl) {
+  cloneUrl = cloneUrl.replaceAll(RegExp(r'https?://'), '');
+
+  int atIndex = cloneUrl.indexOf('@');
+  if (atIndex != -1) {
+    cloneUrl = cloneUrl.substring(atIndex + 1);
+  }
+
+  cloneUrl = cloneUrl.split(':').last;
+
+  if (cloneUrl.endsWith('.git')) {
+    cloneUrl = cloneUrl.substring(0, cloneUrl.length - 4);
+  }
+
+  List<String> parts = cloneUrl.split('/');
+  String repositoryName = parts.last;
+
+  return repositoryName;
+}
+
+TextSelectionToolbar globalContextMenuBuilder(BuildContext context, EditableTextState editableTextState) => TextSelectionToolbar(
+  anchorAbove: editableTextState.contextMenuAnchors.primaryAnchor,
+  anchorBelow: editableTextState.contextMenuAnchors.secondaryAnchor ?? Offset.zero,
+  toolbarBuilder: (context, child) => Material(
+    borderRadius: const BorderRadius.all(cornerRadiusMax),
+    clipBehavior: Clip.antiAlias,
+    color: context.colours.primaryDark,
+    elevation: 1.0,
+    type: MaterialType.card,
+    child: child,
+  ),
+  children: editableTextState.contextMenuButtonItems.indexed.map(((int, ContextMenuButtonItem) indexedButtonItem) {
+    return TextSelectionToolbarTextButton(
+      padding: TextSelectionToolbarTextButton.getPadding(indexedButtonItem.$1, editableTextState.contextMenuButtonItems.length),
+      alignment: AlignmentDirectional.centerStart,
+      onPressed: indexedButtonItem.$2.onPressed,
+      child: Text(
+        AdaptiveTextSelectionToolbar.getButtonLabel(context, indexedButtonItem.$2),
+        style: TextStyle(fontSize: textMD, color: context.colours.primaryLight, fontWeight: FontWeight.w500),
+      ),
+    );
+  }).toList(),
+);
+
+Future<T?> waitFor<T>(Future<T?> Function() fn, {int maxWaitSeconds = 30}) async {
+  final end = DateTime.now().add(Duration(seconds: maxWaitSeconds));
+  while (DateTime.now().isBefore(end)) {
+    try {
+      final result = await fn();
+      if (result == null) return null;
+    } catch (_) {}
+    await Future.delayed(const Duration(milliseconds: 100));
+  }
+  return await fn();
+}
+
+String buildAccessRefreshToken(String accessToken, DateTime? expirationDate, String? refreshToken) => refreshToken == null
+    ? accessToken
+    : "$accessToken$conflictSeparator${expirationDate == null ? "" : "${expirationDate.millisecondsSinceEpoch}$conflictSeparator"}$refreshToken";
+
+Future<bool> validateOrInitGitDir(BuildContext context, String dir) async {
+  final isGit = await useDirectory(dir, (_) async {}, (path) async {
+    return GitManager.isGitDir(path);
+  });
+
+  final oAuthInfo = await _getOAuthInfo();
+  final dirName = dir.split('/').last.split('\\').last;
+
+  // Resolve the actual git dir path for direct addRemote calls
+  final resolvedPath = await useDirectory<String>(dir, (_) async => null, (path) async => path);
+
+  if (isGit == true) {
+    if (oAuthInfo != null && resolvedPath != null) {
+      final remotes = await runGitOperation<List<String>>(
+        LogType.ListRemotes,
+        (event) => (event?["result"] as List?)?.map<String>((r) => "$r").toList() ?? <String>[],
+        {'dirPath': resolvedPath},
+      );
+      if (remotes.isEmpty) {
+        await _offerCreateRemoteForDir(context, dirName, oAuthInfo, resolvedPath);
+      }
+    }
+    return true;
+  }
+
+  final result = await CreateRepositoryDialog.showDialog(
+    context,
+    hasOAuth: oAuthInfo != null,
+    providerName: oAuthInfo?.$1.name,
+    repoAlreadyExists: false,
+    defaultRepoName: dirName,
+  );
+  if (result == null) return false;
+
+  final success = await useDirectory(dir, (_) async {}, (path) async {
+    return runGitOperation<bool>(
+      LogType.InitRepo,
+      (event) => event?['result'] as bool,
+      {'dirPath': path},
+    );
+  });
+  if (success != true) return false;
+
+  if (result.createRemote && result.repoName != null) {
+    await _performRemoteRepoCreation(context, result.repoName!, result.isPrivate, result.initMainBranch, oAuthInfo!, resolvedPath);
+  }
+
+  return true;
+}
+
+Future<(GitProvider, String, String, bool)?> _getOAuthInfo() async {
+  final provider = await uiSettingsManager.getGitProvider();
+  if (!provider.isOAuthProvider) return null;
+  final credentials = await uiSettingsManager.getGitHttpAuthCredentials();
+  if (credentials.$2.isEmpty) return null;
+  final githubAppOauth = await uiSettingsManager.getBool(StorageKey.setman_githubScopedOauth);
+  return (provider, credentials.$1, credentials.$2, githubAppOauth);
+}
+
+Future<void> _offerCreateRemoteForDir(BuildContext context, String dirName, (GitProvider, String, String, bool) oAuthInfo, String? dirPath) async {
+  final result = await CreateRepositoryDialog.showDialog(
+    context,
+    hasOAuth: true,
+    providerName: oAuthInfo.$1.name,
+    repoAlreadyExists: true,
+    defaultRepoName: dirName,
+  );
+
+  if (result == null || !result.createRemote || result.repoName == null) return;
+
+  await _performRemoteRepoCreation(context, result.repoName!, result.isPrivate, result.initMainBranch, oAuthInfo, dirPath);
+}
+
+Future<void> _performRemoteRepoCreation(
+  BuildContext context,
+  String repoName,
+  bool isPrivate,
+  bool initMainBranch,
+  (GitProvider, String, String, bool) oAuthInfo,
+  String? dirPath,
+) async {
+  final t = context.t;
+  Fluttertoast.showToast(msg: t.creatingRemoteRepo);
+
+  final manager = GitProviderManager.getGitProviderManager(oAuthInfo.$1, oAuthInfo.$4);
+  if (manager == null) return;
+
+  final createResult = await manager.createRepo(oAuthInfo.$3, oAuthInfo.$2, repoName, isPrivate);
+  if (createResult == null) {
+    Fluttertoast.showToast(msg: t.remoteRepoCreateFailed);
+    return;
+  }
+
+  await GitManager.addRemote("origin", createResult.$1, dirPathOverride: dirPath);
+
+  if (initMainBranch && dirPath != null) {
+    try {
+      final authorName = await uiSettingsManager.getAuthorName();
+      final authorEmail = await uiSettingsManager.getAuthorEmail();
+      final author = (authorName.isNotEmpty ? authorName : oAuthInfo.$2, authorEmail.isNotEmpty ? authorEmail : oAuthInfo.$2);
+      await GitManager.initialCommit(dirPath, author, "Initial commit");
+      await GitManager.initialPush(dirPath, "origin", oAuthInfo.$1.name, (oAuthInfo.$2, oAuthInfo.$3));
+    } catch (_) {
+      // Non-fatal — repo is still usable, just without the initial branch setup
+    }
+  }
+
+  Fluttertoast.showToast(msg: t.remoteRepoCreated);
+}
+
+Future<void> offerCreateRemoteForExistingRepo(BuildContext context, String dir) async {
+  final oAuthInfo = await _getOAuthInfo();
+  if (oAuthInfo == null) return;
+
+  final remotes = await GitManager.listRemotes();
+  if (remotes.isNotEmpty) return;
+
+  final dirName = dir.split('/').last.split('\\').last;
+  final resolvedPath = await useDirectory<String>(dir, (_) async => null, (path) async => path);
+  final result = await CreateRepositoryDialog.showDialog(
+    context,
+    hasOAuth: true,
+    providerName: oAuthInfo.$1.name,
+    repoAlreadyExists: true,
+    defaultRepoName: dirName,
+  );
+  if (result != null && result.createRemote && result.repoName != null) {
+    await _performRemoteRepoCreation(context, result.repoName!, result.isPrivate, result.initMainBranch, oAuthInfo, resolvedPath);
+  }
+}
+
+Future<void> setGitDirPathGetSubmodules(BuildContext context, String dir, WidgetRef ref) async {
   await uiSettingsManager.setGitDirPath(dir);
-  final submodulePaths = await GitManager.getSubmodulePaths(dir);
+  ref.invalidate(gitDirPathProvider);
+
+  final dirPath = (await uiSettingsManager.getGitDirPath())?.$1;
+  if (dirPath != null) {
+    await useDirectory(dirPath, (bookmarkPath) async => await uiSettingsManager.setGitDirPath(bookmarkPath, true), (dirPath) async {
+      if (await Directory('$dirPath/$obsidianPath').exists() && await Directory('$dirPath/$obsidianGitPath').exists()) {
+        await ObsidianGitFoundDialog.showDialog(context, () async {
+          launchUrl(Uri.parse(concurrentRepositoryAccessLink));
+        });
+      }
+    });
+  }
+
+  final submodulePaths = await runGitOperation<List<String>>(
+    LogType.GetSubmodules,
+    (event) => (event?["result"] as List?)?.map<String>((path) => "$path").toList() ?? <String>[],
+    {"dir": dir},
+  );
 
   Future<void> addSubmodules() async {
     List<String> repomanReponames = List.from(await repoManager.getStringList(StorageKey.repoman_repoNames));
@@ -239,9 +549,10 @@ Future<void> setGitDirPathGetSubmodules(BuildContext context, String dir) async 
   if (submodulePaths.isNotEmpty) {
     await SubmodulesFoundDialog.showDialog(context, () async {
       if (premiumManager.hasPremiumNotifier.value != true) {
-        await UnlockPremiumDialog.showDialog(context, () async {
+        final result = await Navigator.of(context).push(createUnlockPremiumRoute(context, {}));
+        if (result == true) {
           await addSubmodules();
-        });
+        }
         return;
       }
       await addSubmodules();
@@ -249,10 +560,15 @@ Future<void> setGitDirPathGetSubmodules(BuildContext context, String dir) async 
   }
 }
 
-Future<T?> useDirectory<T>(String bookmarkPath, Future<void> Function(String) setBookmarkPath, Future<T?> Function(String path) useAccess) async {
+Future<T?> useDirectory<T>(
+  String bookmarkPath,
+  Future<void> Function(String) setBookmarkPath,
+  Future<T?> Function(String path) useAccess, [
+  bool createDir = false,
+]) async {
   Future<T?> preUseAccess(String path) async {
     final dir = Directory(path);
-    if (!await dir.exists()) {
+    if (!createDir && !await dir.exists()) {
       return null;
     }
 
@@ -272,11 +588,14 @@ Future<T?> useDirectory<T>(String bookmarkPath, Future<void> Function(String) se
 
   try {
     final bookmarkAndPath = await iosDocumentPickerPlugin.resolveBookmark(bookmark, isDirectory: true);
-    if (bookmarkAndPath == null) return null;
+    if (bookmarkAndPath == null) {
+      Logger.logError(LogType.SelectDirectory, noFolderAccessError, StackTrace.fromString(""));
+      return null;
+    }
     await setBookmarkPath(bookmarkAndPath.$1);
     path = pathSuffix.isEmpty ? bookmarkAndPath.$2 : "${bookmarkAndPath.$2}/$pathSuffix";
   } catch (e) {
-    print(e);
+    Logger.logError(LogType.SelectDirectory, noFolderAccessError, StackTrace.fromString("$e"));
     return null;
   }
 
@@ -286,7 +605,7 @@ Future<T?> useDirectory<T>(String bookmarkPath, Future<void> Function(String) se
 
   final hasAccess = await iosDocumentPickerPlugin.startAccessing(path);
   if (!hasAccess) {
-    Logger.logError(LogType.SelectDirectory, "No folder access", StackTrace.fromString(""));
+    Logger.logError(LogType.SelectDirectory, noFolderAccessError, StackTrace.fromString(""));
     return null;
   }
 
@@ -340,3 +659,120 @@ Future<http.Response> httpGet(Uri url, {Map<String, String>? headers}) => http
         return http.Response('Error', 408);
       },
     );
+
+Future<http.Response> httpPost(Uri url, {Map<String, String>? headers, Object? body}) => http
+    .post(url, headers: headers, body: body)
+    .timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return http.Response('Error', 408);
+      },
+    );
+
+Future<http.Response> httpPatch(Uri url, {Map<String, String>? headers, Object? body}) => http
+    .patch(url, headers: headers, body: body)
+    .timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return http.Response('Error', 408);
+      },
+    );
+
+Future<http.Response> httpPut(Uri url, {Map<String, String>? headers, Object? body}) => http
+    .put(url, headers: headers, body: body)
+    .timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return http.Response('Error', 408);
+      },
+    );
+
+Future<http.Response> httpDelete(Uri url, {Map<String, String>? headers, Object? body}) => http
+    .delete(url, headers: headers, body: body)
+    .timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return http.Response('Error', 408);
+      },
+    );
+
+const imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".wbmp"];
+bool viewOrEditFile(BuildContext context, String path, [check = false]) {
+  try {
+    if (check) return true;
+    File(path).readAsStringSync();
+    initAsync(() async {
+      await Navigator.of(context).push(createCodeEditorRoute([path]));
+    });
+  } catch (e) {
+    print(e);
+    if (imageExtensions.any((item) => path.endsWith(item))) {
+      if (check) return true;
+      initAsync(() async {
+        await Navigator.of(context).push(createImageViewerRoute(path: path));
+      });
+    } else {
+      if (check) return false;
+      Fluttertoast.showToast(msg: "Editing unavailable for ${path}", toastLength: Toast.LENGTH_LONG, gravity: null);
+    }
+  }
+  return true;
+}
+
+extension ValueNotifierExtension on RestorableValue<bool> {
+  Future<bool> waitForFalse({Duration? timeout}) {
+    if (value == false) return Future.value(false);
+
+    final completer = Completer<bool>();
+    late void Function() listener;
+
+    listener = () {
+      if (value == false && !completer.isCompleted) {
+        removeListener(listener);
+        completer.complete(false);
+      }
+    };
+
+    addListener(listener);
+
+    Future<bool> result = completer.future.whenComplete(() {
+      try {
+        removeListener(listener);
+      } catch (_) {}
+    });
+
+    if (timeout != null) {
+      result = result.timeout(
+        timeout,
+        onTimeout: () {
+          try {
+            removeListener(listener);
+          } catch (_) {}
+          throw TimeoutException('waitForFalse timed out after $timeout');
+        },
+      );
+    }
+
+    return result;
+  }
+}
+
+enum RemoteScheme { https, ssh, unknown }
+
+RemoteScheme detectRemoteScheme(String? url) {
+  if (url == null || url.isEmpty) return RemoteScheme.unknown;
+  final u = url.trim();
+  if (u.startsWith('http://') || u.startsWith('https://')) return RemoteScheme.https;
+  if (u.startsWith('ssh://') || RegExp(r'^[A-Za-z0-9_.-]+@[^:]+:').hasMatch(u)) return RemoteScheme.ssh;
+  return RemoteScheme.unknown;
+}
+
+String? remoteAuthMismatch(String? url, GitProvider? provider) {
+  if (provider == null) return null;
+  final scheme = detectRemoteScheme(url);
+  if (scheme == RemoteScheme.unknown) return null;
+  final providerIsHttps = provider != GitProvider.SSH;
+  if (scheme == RemoteScheme.https && !providerIsHttps) return 'httpsWithSshAuth';
+  if (scheme == RemoteScheme.ssh && providerIsHttps) return 'sshWithHttpsAuth';
+  return null;
+}

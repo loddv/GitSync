@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:GitSync/api/helper.dart';
-import 'package:GitSync/constant/colors.dart';
 import 'package:GitSync/constant/dimens.dart';
 import 'package:GitSync/global.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +12,7 @@ class BaseAlertDialog extends StatefulWidget {
     super.key,
     this.scrollable = false,
     this.expandable = false,
+    this.expanded = false,
     // forward all AlertDialog params
     this.icon,
     this.iconPadding,
@@ -43,6 +43,7 @@ class BaseAlertDialog extends StatefulWidget {
   });
 
   final bool expandable;
+  final bool expanded;
   final Widget? icon;
   final EdgeInsetsGeometry? iconPadding;
   final Color? iconColor;
@@ -80,7 +81,7 @@ class _BaseAlertDialogState extends State<BaseAlertDialog> {
   @override
   void initState() {
     initAsync(() async {
-      expanded = widget.expandable && await uiSettingsManager.getClientModeEnabled();
+      expanded = widget.expanded || widget.expandable && await uiSettingsManager.getClientModeEnabled();
       setState(() {});
     });
     super.initState();
@@ -128,7 +129,7 @@ class _BaseAlertDialogState extends State<BaseAlertDialog> {
             clipBehavior: Clip.none,
             children: [
               Padding(padding: titlePadding, child: widget.title ?? SizedBox()),
-              widget.expandable
+              !widget.expanded && widget.expandable
                   ? Positioned(
                       top: spaceXXXS,
                       right: spaceXXXS,
@@ -146,8 +147,8 @@ class _BaseAlertDialogState extends State<BaseAlertDialog> {
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               visualDensity: VisualDensity.compact,
                             ),
-                            color: primaryLight,
-                            disabledColor: tertiaryLight,
+                            color: context.colours.primaryLight,
+                            disabledColor: context.colours.tertiaryLight,
                             iconSize: textMD,
                           ),
                           expanded
@@ -162,8 +163,8 @@ class _BaseAlertDialogState extends State<BaseAlertDialog> {
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                     visualDensity: VisualDensity.compact,
                                   ),
-                                  color: primaryLight,
-                                  disabledColor: tertiaryLight,
+                                  color: context.colours.primaryLight,
+                                  disabledColor: context.colours.tertiaryLight,
                                   iconSize: textLG,
                                 )
                               : SizedBox.shrink(),
@@ -178,9 +179,10 @@ class _BaseAlertDialogState extends State<BaseAlertDialog> {
               widget.contentPadding ??
               EdgeInsets.only(left: spaceSM * 2, right: spaceSM * 2, top: spaceSM, bottom: (widget.actions?.isEmpty ?? true) ? spaceLG : 0),
           actions: widget.actions,
+          actionsAlignment: widget.actionsAlignment,
           actionsPadding: widget.contentPadding ?? EdgeInsets.only(right: spaceSM * 2, left: spaceSM * 2, bottom: spaceSM, top: spaceSM),
           insetPadding: widget.insetPadding ?? EdgeInsets.all(expanded ? 0 : spaceLG),
-          backgroundColor: widget.backgroundColor ?? primaryDark,
+          backgroundColor: widget.backgroundColor ?? context.colours.primaryDark,
           shape: widget.shape ?? RoundedRectangleBorder(borderRadius: expanded ? BorderRadius.zero : BorderRadius.all(cornerRadiusMD)),
           scrollable: widget.scrollable,
         ),
@@ -393,7 +395,7 @@ class CustomAlertDialog extends AlertDialog {
       shape: shape,
       alignment: alignment,
       child: AnimatedSize(
-        duration: Duration(milliseconds: 300),
+        duration: animMedium,
         curve: Curves.easeInOut,
         child: SizedBox(height: expanded ? MediaQuery.of(context).size.height : null, child: dialogChild),
       ),

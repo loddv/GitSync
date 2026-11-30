@@ -5,19 +5,19 @@ appId: com.android.settings
       platform: Android
     commands:
       - launchApp
-      - tapOn: "Search settings"
+      - tapOn: "Search.*"
       - inputText: "All files"
       - tapOn: "All files access"
       - tapOn: "All files access"
-      - assertVisible: "Git Sync"
+      - assertVisible: "GitSync"
       - runFlow:
           when:
-            visible:
-              text: "Allowed"
+            notVisible:
+              text: "Not allowed"
               below:
-                text: "Git Sync"
+                text: "GitSync"
           commands:
-            - tapOn: "Git Sync"
+            - tapOn: "GitSync"
             - assertVisible: "Allow access to manage all files"
             - tapOn: "Allow access to manage all files"
       - back

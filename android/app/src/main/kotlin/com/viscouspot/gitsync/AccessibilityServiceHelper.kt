@@ -9,6 +9,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.provider.Settings
 import android.text.TextUtils
+import android.app.ActivityManager
 import java.io.File
 import android.widget.Toast
 import io.flutter.Log
@@ -23,22 +24,76 @@ class AccessibilityServiceHelper(private val context: Context) : MethodChannel.M
             "hasLegacySettings" -> {
                 val prefsDir = File(context.applicationInfo.dataDir, "shared_prefs")
                 val prefsFiles = prefsDir.listFiles()
-                result.success(prefsFiles.filter { it.isFile && it.name == "git_sync_repos.xml" }.size == 1)
+                result.success(prefsFiles != null && prefsFiles.any { it.isFile && it.name == "git_sync_settings__main.xml" })
             }
+
+            "deleteLegacySettings" -> {
+                try {
+                    val prefsDir = File(context.applicationInfo.dataDir, "shared_prefs")
+                    val legacySettingsFile = File(prefsDir, "git_sync_settings__main.xml")
+
+                    if (legacySettingsFile.exists()) {
+                        val deleted = legacySettingsFile.delete()
+                        result.success(deleted)
+                    } else {
+                        // File doesn't exist, consider it a successful operation
+                        result.success(true)
+                    }
+                } catch (e: Exception) {
+                    // Handle any potential exceptions during file deletion
+                    result.error(
+                        "DELETE_LEGACY_SETTINGS_ERROR",
+                        "Failed to delete legacy settings: ${e.localizedMessage}",
+                        null
+                    )
+                }
+            }
+
             "isAccessibilityServiceEnabled" -> {
                 val isEnabled = isAccessibilityServiceEnabled(context)
                 result.success(isEnabled)
             }
+
             "openAccessibilitySettings" -> {
                 openAccessibilitySettings()
                 result.success(null)
             }
+
+            "isExcludedFromRecents" -> {
+                val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                val tasks = activityManager.appTasks
+                var excluded = false;
+                tasks.forEach { appTask ->
+                    excluded =
+                        excluded || (appTask.taskInfo.baseIntent.flags and Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS) != 0;
+                }
+                result.success(excluded)
+            }
+
+            "enableExcludeFromRecents" -> {
+                val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                val tasks = activityManager.appTasks
+                tasks.forEach { appTask ->
+                    appTask.setExcludeFromRecents(true)
+                }
+                result.success(null)
+            }
+
+            "disableExcludeFromRecents" -> {
+                val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                val tasks = activityManager.appTasks
+                tasks.forEach { appTask ->
+                    appTask.setExcludeFromRecents(false)
+                }
+                result.success(null)
+            }
+
             "getDeviceApplications" -> {
                 val intent = Intent(Intent.ACTION_MAIN, null)
                 intent.addCategory(Intent.CATEGORY_LAUNCHER)
                 val apps = context.packageManager.queryIntentActivities(intent, PackageManager.GET_META_DATA)
 
-                val packageNames =  apps.map {
+                val packageNames = apps.map {
                     it.activityInfo.packageName
                 }.sortedBy {
                     context.packageManager.getApplicationLabel(
@@ -47,15 +102,23 @@ class AccessibilityServiceHelper(private val context: Context) : MethodChannel.M
                 }
                 result.success(packageNames)
             }
+
             "getApplicationLabel" -> {
-                val label = context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(call.arguments as String, 0)).toString()
+                val label = context.packageManager.getApplicationLabel(
+                    context.packageManager.getApplicationInfo(
+                        call.arguments as String,
+                        0
+                    )
+                ).toString()
                 result.success(label)
             }
+
             "getApplicationIcon" -> {
                 val icon = context.packageManager.getApplicationIcon(call.arguments as String)
                 val byteArray = bitmapToByteArray(drawableToBitmap(icon))
                 result.success(byteArray)
             }
+
             else -> result.notImplemented()
         }
     }

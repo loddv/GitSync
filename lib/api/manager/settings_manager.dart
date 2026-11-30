@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:GitSync/api/helper.dart';
+import 'package:GitSync/api/manager/auth/codeberg_manager.dart';
 import 'package:GitSync/api/manager/auth/gitea_manager.dart';
+import 'package:GitSync/api/manager/auth/github_app_manager.dart';
 import 'package:GitSync/api/manager/auth/github_manager.dart';
 import 'package:GitSync/api/manager/auth/gitlab_manager.dart';
 
@@ -22,6 +24,12 @@ class SettingsManager extends Storage {
   }
 
   static String k(String key) => "$keyNamespace::$key";
+
+  static Future<SettingsManager> scoped(int repoIndex) async {
+    final repoName = await repoManager.getRepoName(repoIndex);
+    final namespace = "$keyPrefix---$repoName";
+    return SettingsManager(keyTransformer: (key) => "$namespace::$key");
+  }
 
   Future<T> _getOrDefault<T>(
     StorageKey<T?> key,
@@ -50,13 +58,22 @@ class SettingsManager extends Storage {
   Future<String> getAuthorEmail() async =>
       await _getOrDefault(StorageKey.setman_authorEmail, getStringNullable, () => repoManager.getString(StorageKey.repoman_defaultAuthorEmail));
 
+  Future<String> getPostFooter() async =>
+      await _getOrDefault(StorageKey.setman_postFooter, getStringNullable, () => repoManager.getString(StorageKey.repoman_defaultPostFooter));
+
+  Future<String> applyPostFooter(String body) async {
+    final footer = await getPostFooter();
+    if (footer.trim().isEmpty) return body;
+    return '$body\n$footer';
+  }
+
   Future<String> getRemote() async =>
       await _getOrDefault(StorageKey.setman_remote, getStringNullable, () => repoManager.getString(StorageKey.repoman_defaultRemote));
 
   Future<void> clearAll() async {
     final all = await storage.readAll();
     for (var entry in all.entries) {
-      if (entry.key.startsWith(keyNamespace)) {
+      if (entry.key.startsWith("$keyNamespace::")) {
         await storage.delete(key: entry.key);
       }
     }
@@ -67,7 +84,7 @@ class SettingsManager extends Storage {
     final all = await storage.readAll();
 
     for (var entry in all.entries) {
-      if (entry.key.startsWith(keyNamespace)) {
+      if (entry.key.startsWith("$keyNamespace::")) {
         final suffix = entry.key.substring(keyNamespace.length + 2);
         final newKey = "$newNamespace::$suffix";
         await storage.write(key: newKey, value: entry.value);
@@ -78,21 +95,35 @@ class SettingsManager extends Storage {
     keyNamespace = newNamespace;
   }
 
-  Future<void> setGitDirPath(String dir) async {
+  Future<void> setGitDirPath(String dir, [bookmark = false]) async {
     await setString(StorageKey.setman_gitDirPath, dir);
-    await setStringList(StorageKey.setman_lfsFilePaths, []);
+
+    if (!bookmark) {
+      await setStringNullable(StorageKey.setman_branchName, null);
+      await setIntNullable(StorageKey.setman_recommendedAction, null);
+      await setStringList(StorageKey.setman_branchNames, []);
+      await setStringList(StorageKey.setman_recentCommits, []);
+      await setStringList(StorageKey.setman_remoteUrlLink, []);
+      await setStringList(StorageKey.setman_remotes, []);
+      await setBool(StorageKey.setman_hasGitFilters, false);
+    }
   }
 
-  Future<String?> getGitDirPath([bool iosGetPath = false]) async {
+  Future<(String, String)?> getGitDirPath() async {
     final bookmarkPath = await getString(StorageKey.setman_gitDirPath);
     if (bookmarkPath.isEmpty) return null;
 
-    return await useDirectory(bookmarkPath, (bookmarkPath) async => await uiSettingsManager.setGitDirPath(bookmarkPath), (path) async {
+    return await useDirectory(bookmarkPath, (bookmarkPath) async => await uiSettingsManager.setGitDirPath(bookmarkPath, true), (path) async {
       if (!await requestStoragePerm(false) || (!await Directory('$path/$gitPath').exists() && !await File('$path/$gitPath').exists())) {
         await setString(StorageKey.setman_gitDirPath, "");
         return null;
       }
-      return path.isEmpty == true ? null : (Platform.isIOS && iosGetPath ? path : bookmarkPath);
+      if (await Directory('$path/$gitPath').exists() &&
+          await File('$path/$gitIndexPath').exists() &&
+          await File('$path/$gitIndexPath').length() < 1) {
+        await File('$path/$gitIndexPath').delete();
+      }
+      return path.isEmpty == true ? null : (bookmarkPath, path);
     });
   }
 
@@ -112,17 +143,23 @@ class SettingsManager extends Storage {
     final username = await getString(StorageKey.setman_gitAuthUsername);
     final token = await getString(StorageKey.setman_gitAuthToken);
 
-    Future<void> setAccessRefreshToken(String accessToken, String refreshToken) async {
-      await setString(StorageKey.setman_gitAuthToken, "$accessToken$conflictSeparator$refreshToken");
+    Future<void> setAccessRefreshToken(String accessToken, DateTime? expirationDate, String refreshToken) async {
+      await setString(StorageKey.setman_gitAuthToken, buildAccessRefreshToken(accessToken, expirationDate, refreshToken));
     }
 
     String? oauthToken;
 
+    bool githubAppOauth = await getBool(StorageKey.setman_githubScopedOauth);
+
     switch (await getGitProvider()) {
       case GitProvider.GITHUB:
-        oauthToken = await GithubManager().getToken(token, setAccessRefreshToken);
+        oauthToken = githubAppOauth
+            ? await GithubAppManager().getToken(token, setAccessRefreshToken)
+            : await GithubManager().getToken(token, setAccessRefreshToken);
       case GitProvider.GITEA:
         oauthToken = await GiteaManager().getToken(token, setAccessRefreshToken);
+      case GitProvider.CODEBERG:
+        oauthToken = await CodebergManager().getToken(token, setAccessRefreshToken);
       case GitProvider.GITLAB:
         oauthToken = await GitlabManager().getToken(token, setAccessRefreshToken);
       default:

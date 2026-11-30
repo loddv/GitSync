@@ -2,14 +2,13 @@ import 'package:flutter/material.dart' as mat;
 import 'package:flutter/material.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '../../../constant/colors.dart';
 import '../../../constant/dimens.dart';
 import '../../../ui/dialog/base_alert_dialog.dart';
 import 'package:GitSync/global.dart';
 import 'package:GitSync/l10n/app_localizations.dart';
 
 Future<void> showDialog(BuildContext context, Future<void> Function(String locale) callback) {
-  final localesOrder = ["en", "zh", "zh_Hant", "es", "ru", "fr", "de"];
+  final localesOrder = ["en", "zh", "zh_Hant", "pt", "es", "ru", "fr", "de", "ja"];
   final localesMap = {
     for (var locale in [
       ...localesOrder,
@@ -21,18 +20,18 @@ Future<void> showDialog(BuildContext context, Future<void> Function(String local
   return mat.showDialog(
     context: context,
     builder: (BuildContext context) => BaseAlertDialog(
-      backgroundColor: secondaryDark,
+      backgroundColor: context.colours.secondaryDark,
       title: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            FaIcon(FontAwesomeIcons.language, color: primaryLight, size: textLG),
+            FaIcon(FontAwesomeIcons.language, color: context.colours.primaryLight, size: textLG),
             SizedBox(width: spaceSM),
             Text(
-              t.language.toUpperCase(),
+              context.t.language.toUpperCase(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: primaryLight, fontSize: textLG, fontWeight: FontWeight.bold),
+              style: TextStyle(color: context.colours.primaryLight, fontSize: textLG, fontWeight: FontWeight.bold),
             ),
             SizedBox(width: spaceLG),
           ],
@@ -54,14 +53,14 @@ Future<void> showDialog(BuildContext context, Future<void> Function(String local
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: spaceLG, vertical: spaceMD)),
                       shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(cornerRadiusMD), side: BorderSide.none)),
-                      backgroundColor: WidgetStatePropertyAll(tertiaryDark),
+                      backgroundColor: WidgetStatePropertyAll(context.colours.tertiaryDark),
                     ),
                     label: SizedBox(
                       width: double.infinity,
                       child: Text(
                         locale.value!,
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontFeatures: [FontFeature.enable('smcp')], color: primaryLight, fontSize: textLG),
+                        style: TextStyle(fontFeatures: [FontFeature.enable('smcp')], color: context.colours.primaryLight, fontSize: textLG),
                       ),
                     ),
                   ),

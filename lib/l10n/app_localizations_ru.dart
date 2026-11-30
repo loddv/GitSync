@@ -12,6 +12,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dismiss => 'Закрыть';
 
   @override
+  String get dontShowAgain => 'Больше не показывать';
+
+  @override
   String get skip => 'Пропустить';
 
   @override
@@ -36,16 +39,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loadingElipsis => 'Загрузка…';
 
   @override
-  String get previous => 'Previous';
+  String get previous => 'Назад';
 
   @override
-  String get next => 'Next';
+  String get next => 'Далее';
 
   @override
-  String get finish => 'Finish';
+  String get finish => 'Завершить';
 
   @override
   String get rename => 'Переименовать';
+
+  @override
+  String get renameDescription => 'Переименовать выбранный файл или папку';
+
+  @override
+  String get selectAllDescription => 'Выбрать все видимые файлы и папки';
+
+  @override
+  String get deselectAllDescription => 'Отменить выбор всех выбранных файлов и папок';
 
   @override
   String get add => 'Добавить';
@@ -54,7 +66,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get delete => 'Удалить';
 
   @override
-  String get optionalLabel => '(optional)';
+  String get optionalLabel => '(необязательно)';
 
   @override
   String get ios => 'iOS';
@@ -78,13 +90,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncComplete => 'Репозиторий синхронизирован!';
 
   @override
-  String get syncInProgress => 'Sync In Progress';
+  String get syncInProgress => 'Синхр. выполняется';
 
   @override
-  String get syncScheduled => 'Sync Scheduled';
+  String get syncScheduled => 'Синхр. запланирована';
 
   @override
-  String get detectingChanges => 'Detecting Changes…';
+  String get detectingChanges => 'Обнаружение изменений…';
 
   @override
   String get thisActionCannotBeUndone => 'Это действие нельзя отменить.';
@@ -126,63 +138,143 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumDialogTitle => 'Разблокировать Премиум';
 
   @override
-  String get premiumDialogMessage =>
-      'Эта функция является частью премиум-опыта.\nСделайте разовый платеж %s, чтобы разблокировать её и наслаждаться более мощными инструментами.\n\nПремиум-функции:\n • Поддержка нескольких репозиториев\n\nВ качестве альтернативы подключите свою учетную запись GitHub, чтобы проверить, являетесь ли вы спонсором GitHub.';
-
-  @override
-  String get premiumDialogButtonText => 'Разблокировать за %s';
-
-  @override
-  String get premiumDialogGitHubButtonText => 'Использовать GitHub Sponsors';
-
-  @override
   String get restorePurchase => 'Восстановить покупку';
 
   @override
-  String get verifyGhSponsorTitle => 'Подтвердить спонсорство GitHub';
+  String get premiumStoreOnlyBanner => 'Только версия в магазине — доступно в App Store или Play Store';
 
   @override
-  String get verifyGhSponsorMsg =>
-      'Если вы являетесь спонсором GitHub, вы можете получить доступ к премиум-функциям бесплатно. Авторизуйтесь через GitHub, чтобы мы могли проверить ваш статус спонсора.';
+  String get premiumMultiRepoTitle => 'Управление несколькими репозиториями';
 
   @override
-  String get verifyGhSponsorNote => 'Примечание: новые спонсорства могут стать доступными в приложении в течение 1 дня.';
+  String get premiumMultiRepoSubtitle => 'Одно приложение. Все ваши репозитории.\nКаждый со своими учётными данными и настройками.';
 
   @override
-  String get switchToClientMode => 'Switch to Client Mode…';
+  String get premiumUnlimitedContainers => 'Безлимитные контейнеры';
 
   @override
-  String get switchToSyncMode => 'Switch to Sync Mode…';
+  String get premiumIndependentAuth => 'Независимая авторизация для каждого репозитория';
 
   @override
-  String get clientMode => 'Client Mode';
+  String get premiumAutoAddSubmodules => 'Авто-добавление подмодулей';
 
   @override
-  String get syncMode => 'Sync Mode';
+  String get premiumEnhancedSyncSubtitle => 'Автоматическая фоновая синхронизация на iOS.\nДо одного раза в минуту.';
+
+  @override
+  String get premiumSyncPerMinute => 'Синхронизация каждую минуту';
+
+  @override
+  String get premiumServerTriggered => 'Push-уведомления с сервера';
+
+  @override
+  String get premiumWorksAppClosed => 'Работает даже при закрытом приложении';
+
+  @override
+  String get premiumReliableDelivery => 'Надёжная доставка по расписанию';
+
+  @override
+  String get premiumGitLfsTitle => 'Git LFS';
+
+  @override
+  String get premiumGitLfsSubtitle =>
+      'Полная поддержка Git Large File Storage.\nСинхронизируйте репозитории с большими бинарными файлами без усилий.';
+
+  @override
+  String get premiumFullLfsSupport => 'Полная поддержка Git LFS';
+
+  @override
+  String get premiumTrackLargeFiles => 'Отслеживание больших бинарных файлов';
+
+  @override
+  String get premiumAutoLfsPullPush => 'Автоматический LFS pull/push';
+
+  @override
+  String get premiumGitFiltersTitle => 'Git-фильтры';
+
+  @override
+  String get premiumGitFiltersSubtitle => 'Поддержка git-фильтров, включая git-lfs,\ngit-crypt и другие в ближайшее время.';
+
+  @override
+  String get premiumGitLfsFilter => 'Фильтр git-lfs';
+
+  @override
+  String get premiumGitCryptFilter => 'Фильтр git-crypt';
+
+  @override
+  String get premiumMoreFiltersSoon => 'Скоро появятся новые фильтры';
+
+  @override
+  String get premiumGitHooksTitle => 'Git Hooks';
+
+  @override
+  String get premiumGitHooksSubtitle => 'Запускайте pre-commit хуки автоматически\nперед каждой синхронизацией.';
+
+  @override
+  String get premiumHookTrailingWhitespace => 'trailing-whitespace';
+
+  @override
+  String get premiumHookEndOfFileFixer => 'end-of-file-fixer';
+
+  @override
+  String get premiumHookCheckYamlJson => 'check-yaml / check-json';
+
+  @override
+  String get premiumHookMixedLineEnding => 'mixed-line-ending';
+
+  @override
+  String get premiumHookDetectPrivateKey => 'detect-private-key';
+
+  @override
+  String get premiumIndieDevTitle => 'Built by one developer';
+
+  @override
+  String get premiumIndieDevSubtitle => 'GitSync is an independent project, not a company. Buying Premium pays for the time that goes into it.';
+
+  @override
+  String get switchToClientMode => 'Переключиться в режим клиента…';
+
+  @override
+  String get switchToSyncMode => 'Переключиться в режим синхронизации…';
+
+  @override
+  String get defaultTo => 'По умолчанию';
+
+  @override
+  String get clientMode => 'Режим клиента';
+
+  @override
+  String get clientModeDescription => 'Расширенный Git UI\n(Продвинутый)';
+
+  @override
+  String get syncMode => 'Режим синхронизации';
+
+  @override
+  String get syncModeDescription => 'Автоматическая синхронизация\n(Для начинающих)';
 
   @override
   String get syncNow => 'Синхронизировать изменения';
 
   @override
-  String get syncAllChanges => 'Sync All Changes';
+  String get syncAllChanges => 'Синхронизировать все изменения';
 
   @override
-  String get stageAndCommit => 'Stage & Commit';
+  String get stageAndCommit => 'Индексировать и коммитить';
 
   @override
-  String get downloadChanges => 'Download Changes';
+  String get downloadChanges => 'Скачать изменения';
 
   @override
-  String get uploadChanges => 'Upload Changes';
+  String get uploadChanges => 'Загрузить изменения';
 
   @override
-  String get downloadAndOverwrite => 'Download + Overwrite';
+  String get downloadAndOverwrite => 'Скачать + Перезаписать';
 
   @override
-  String get uploadAndOverwrite => 'Upload + Overwrite';
+  String get uploadAndOverwrite => 'Загрузить + Перезаписать';
 
   @override
-  String get fetchRemote => 'Fetch %s';
+  String get fetchRemote => 'Получить из %s';
 
   @override
   String get pullChanges => 'Получить изменения';
@@ -191,7 +283,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pushChanges => 'Отправить изменения';
 
   @override
-  String get updateSubmodules => 'Update Submodules';
+  String get updateSubmodules => 'Обновить подмодули';
 
   @override
   String get forcePush => 'Принудительная отправка';
@@ -231,6 +323,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get manualSyncMsg => 'Выберите файлы, которые вы хотите синхронизировать';
 
   @override
+  String get commit => 'Коммит';
+
+  @override
+  String get unstage => 'Снять с индексации';
+
+  @override
+  String get stage => 'Индексировать';
+
+  @override
   String get selectAll => 'Выбрать все';
 
   @override
@@ -264,10 +365,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get abortMerge => 'Прервать слияние';
 
   @override
-  String get keepChanges => 'Сохранить изменения';
+  String get resolveLater => 'Решить позже';
 
   @override
-  String get local => 'Локальные';
+  String get keepChanges => 'Оставить изменения';
+
+  @override
+  String get current => 'Текущие';
 
   @override
   String get both => 'Оба';
@@ -276,29 +380,50 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remote => 'Удаленные';
 
   @override
+  String get incoming => 'Входящие';
+
+  @override
   String get merge => 'Слияние';
+
+  @override
+  String get resolve => 'Решить';
 
   @override
   String get merging => 'Слияние…';
 
   @override
-  String get resolvingMerge => 'Разрешение слияния…';
+  String get resolving => 'Решение…';
 
   @override
-  String get iosClearDataTitle => 'Is this a fresh install?';
+  String get clearSelection => 'Очистить выбор';
+
+  @override
+  String get keepSelected => 'Сохранить выбранные';
+
+  @override
+  String get resolveAll => 'Решить всё';
+
+  @override
+  String get allCurrent => 'Все текущие';
+
+  @override
+  String get allIncoming => 'Все входящие';
+
+  @override
+  String get iosClearDataTitle => 'Новая установка?';
 
   @override
   String get iosClearDataMsg =>
-      'We detected that this might be a reinstallation, but it could also be a false alarm. On iOS, your Keychain isn’t cleared when you delete and reinstall the app, so some data may still be stored securely.\n\nIf this isn’t a fresh install, or you don’t want to reset, you can safely skip this step.';
+      'Возможно, это переустановка. На iOS связка ключей не очищается при удалении.\n\nЕсли это не новая установка, можете пропустить этот шаг.';
 
   @override
-  String get clearDataConfirmTitle => 'Confirm App Data Reset';
+  String get clearDataConfirmTitle => 'Подтверждение сброса данных';
 
   @override
-  String get clearDataConfirmMsg => 'This will permanently delete all app data, including Keychain entries. Are you sure you want to proceed?';
+  String get clearDataConfirmMsg => 'Все данные приложения, включая связку ключей, будут удалены. Продолжить?';
 
   @override
-  String get iosClearDataAction => 'Clear All Data';
+  String get iosClearDataAction => 'Очистить все данные';
 
   @override
   String get legacyAppUserDialogTitle => 'Добро пожаловать в новую версию!';
@@ -317,16 +442,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get setUp => 'Настроить';
 
   @override
-  String get welcome => 'Добро пожаловать!';
-
-  @override
-  String get welcomeMessage => 'Похоже, вы здесь впервые.\n\nХотели бы вы пройти быструю настройку для начала работы?';
+  String get welcomeSetupPrompt => 'Хотите выполнить быструю настройку?';
 
   @override
   String get welcomePositive => 'Поехали';
-
-  @override
-  String get welcomeNeutral => 'Пропустить';
 
   @override
   String get welcomeNegative => 'Я знаком';
@@ -335,32 +454,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationDialogTitle => 'Включить уведомления';
 
   @override
-  String get notificationDialogMessage =>
-      'Пожалуйста, включите разрешения на уведомления для лучшего опыта.\n\nПриложение использует уведомления для:\n  • всплывающих сообщений синхронизации (опционально)\n  • отчетов об ошибках';
-
-  @override
   String get allFilesAccessDialogTitle => 'Включить \"Доступ ко всем файлам\"';
-
-  @override
-  String get allFilesAccessDialogMessage =>
-      'Вы не можете использовать GitSync без предоставления разрешений \"Доступ ко всем файлам\"! Пожалуйста, включите их для лучшего опыта.\n\nПриложение использует \"Доступ ко всем файлам\" для синхронизации вашего репозитория в выбранную папку на устройстве. Приложение не пытается получить доступ к файлам за пределами выбранной папки.';
-
-  @override
-  String get almostThereDialogTitle => 'Почти готово!';
-
-  @override
-  String get almostThereDialogMessageAndroid =>
-      'Скоро мы авторизуемся и клонируем ваш репозиторий на ваше устройство, подготовив его к синхронизации.\n\nПосле настройки есть несколько способов запустить синхронизацию:\n\n  • Из приложения\n  • Из быстрой плитки\n  • Используя автосинхронизацию\n  • Используя пользовательский Intent (для продвинутых)';
-
-  @override
-  String get almostThereDialogMessageIos =>
-      'Скоро мы авторизуемся и клонируем ваш репозиторий на ваше устройство, подготовив его к синхронизации.\n\nПосле настройки есть несколько способов запустить синхронизацию:\n\n  • Из приложения';
-
-  @override
-  String get authDialogTitle => 'Авторизация у провайдера Git';
-
-  @override
-  String get authDialogMessage => 'Пожалуйста, авторизуйтесь у выбранного провайдера git и продолжите клонирование вашего репозитория!';
 
   @override
   String get authorDetailsPromptTitle => 'Требуются данные автора';
@@ -369,49 +463,370 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authorDetailsPromptMessage => 'Отсутствует имя автора или email. Пожалуйста, обновите их в настройках репозитория перед синхронизацией.';
 
   @override
-  String get authorDetailsShowcasePrompt => 'Fill out your author details';
+  String get authorDetailsShowcasePrompt => 'Заполните данные автора';
 
   @override
   String get goToSettings => 'Перейти в настройки';
 
   @override
-  String get enableAutosyncTitle => 'Включить автосинхронизацию';
+  String get onboardingSyncSettingsTitle => 'Настройки синхронизации';
 
   @override
-  String get enableAutosyncMessage =>
-      'Поддерживайте ваши данные актуальными без усилий. Включите автосинхронизацию для автоматической синхронизации в фоне при открытии или закрытии приложений.';
+  String get onboardingSyncSettingsSubtitle => 'Выберите, как синхронизировать ваши репозитории.';
 
   @override
-  String get addMoreHint => 'Нажмите эту кнопку, чтобы добавить дополнительные репозитории в приложение';
+  String get onboardingAppSyncFeatureOpen => 'Запускать синхронизацию при открытии приложения';
 
   @override
-  String get globalSettingsHint => 'Нажмите эту кнопку для доступа к глобальным настройкам приложения';
+  String get onboardingAppSyncFeatureClose => 'Запускать синхронизацию при закрытии приложения';
 
   @override
-  String get syncProgressHint => 'Отслеживайте статус активных операций синхронизации здесь';
+  String get onboardingAppSyncFeatureSelect => 'Выбрать приложения для отслеживания';
 
   @override
-  String get controlHint => 'Используйте эти элементы управления для ручной синхронизации или управления действиями репозитория';
+  String get onboardingScheduledSyncFeatureFreq => 'Установить частоту синхронизации';
 
   @override
-  String get configHint => 'Настройте параметры репозитория и инициализируйте настройку, используя этот раздел';
+  String get onboardingScheduledSyncFeatureCustom => 'Выбрать произвольные интервалы на Android';
 
   @override
-  String get autoSyncOptionsHint =>
-      'Включите фоновую синхронизацию и убедитесь, что ваши данные остаются актуальными автоматически, используя эти настройки';
+  String get onboardingScheduledSyncFeatureBg => 'Работает в фоне';
 
   @override
-  String get guidedSetupHint =>
-      'Нажмите здесь, чтобы перезапустить настройку или руководство по интерфейсу, когда вам нужен пошаговый обзор или вы хотите повторно изучить интерфейс';
+  String get onboardingQuickSyncFeatureTile => 'Синхронизация через плитку быстрых настроек';
+
+  @override
+  String get onboardingQuickSyncFeatureShortcut => 'Синхронизация через ярлыки приложения';
+
+  @override
+  String get onboardingQuickSyncFeatureWidget => 'Синхронизация через виджет на главном экране';
+
+  @override
+  String get onboardingOtherSyncFeatureAndroid => 'Android intents';
+
+  @override
+  String get onboardingOtherSyncFeatureIos => 'iOS intents';
+
+  @override
+  String get onboardingOtherSyncDescription => 'Explore additional sync methods for your platform';
+
+  @override
+  String get onboardingTapToConfigure => 'Tap to configure';
+
+  @override
+  String get showcaseGlobalSettingsTitle => 'Глобальные настройки';
+
+  @override
+  String get showcaseGlobalSettingsSubtitle => 'Общеприложенческие настройки и инструменты.';
+
+  @override
+  String get showcaseGlobalSettingsFeatureTheme => 'Настройка темы, языка и параметров отображения';
+
+  @override
+  String get showcaseGlobalSettingsFeatureBackup => 'Резервное копирование или восстановление конфигурации';
+
+  @override
+  String get showcaseGlobalSettingsFeatureSetup => 'Перезапуск guided setup или UI-тура';
+
+  @override
+  String get showcaseSyncProgressTitle => 'Статус синхронизации';
+
+  @override
+  String get showcaseSyncProgressSubtitle => 'Видите, что происходит, с первого взгляда.';
+
+  @override
+  String get showcaseSyncProgressFeatureWatch => 'Отслеживайте активные операции синхронизации в реальном времени';
+
+  @override
+  String get showcaseSyncProgressFeatureConfirm => 'Подтверждает успешное завершение синхронизации';
+
+  @override
+  String get showcaseSyncProgressFeatureErrors => 'Нажмите, чтобы увидеть ошибки или открыть просмотрщик логов';
+
+  @override
+  String get showcaseAddMoreTitle => 'Ваши контейнеры';
+
+  @override
+  String get showcaseAddMoreSubtitle => 'Управляйте несколькими репозиториями в одном месте.';
+
+  @override
+  String get showcaseAddMoreFeatureSwitch => 'Мгновенно переключайтесь между контейнерами';
+
+  @override
+  String get showcaseAddMoreFeatureManage => 'Переименовывайте или удаляйте контейнеры по необходимости';
+
+  @override
+  String get showcaseAddMoreFeaturePremium => 'Добавляйте больше контейнеров с Premium';
+
+  @override
+  String get showcaseControlTitle => 'Управление синхронизацией';
+
+  @override
+  String get showcaseControlSubtitle => 'Ваши инструменты для синхронизации и коммитов.';
+
+  @override
+  String get showcaseControlFeatureSync => 'Запуск ручной синхронизации одним нажатием';
+
+  @override
+  String get showcaseControlFeatureHistory => 'Просмотр последних коммитов';
+
+  @override
+  String get showcaseControlFeatureConflicts => 'Разрешение конфликтов слияния';
+
+  @override
+  String get showcaseControlFeatureMore => 'Доступ к force push, force pull и другим функциям';
+
+  @override
+  String get showcaseAutoSyncTitle => 'Автосинхронизация';
+
+  @override
+  String get showcaseAutoSyncSubtitle => 'Поддерживайте репозитории в актуальном состоянии автоматически.';
+
+  @override
+  String get showcaseAutoSyncFeatureApp => 'Синхронизация при открытии/закрытии выбранных приложений';
+
+  @override
+  String get showcaseAutoSyncFeatureSchedule => 'Планирование периодической фоновой синхронизации';
+
+  @override
+  String get showcaseAutoSyncFeatureQuick => 'Синхронизация через быстрые плитки, ярлыки или виджеты';
+
+  @override
+  String get showcaseAutoSyncFeaturePremium => 'Расширенные возможности синхронизации с Premium';
+
+  @override
+  String get showcaseSetupGuideTitle => 'Настройка и руководство';
+
+  @override
+  String get showcaseSetupGuideSubtitle => 'Повторно пройдите обучение в любое время.';
+
+  @override
+  String get showcaseSetupGuideFeatureSetup => 'Повторный запуск guided setup с нуля';
+
+  @override
+  String get showcaseSetupGuideFeatureTour => 'Быстрый тур по основным элементам интерфейса';
+
+  @override
+  String get showcaseRepoTitle => 'Ваш репозиторий';
+
+  @override
+  String get showcaseRepoSubtitle => 'Ваш командный центр для управления этим репозиторием.';
+
+  @override
+  String get showcaseRepoFeatureAuth => 'Аутентифицируйтесь через вашего git-провайдера';
+
+  @override
+  String get showcaseRepoFeatureDir => 'Смените или выберите локальную директорию';
+
+  @override
+  String get showcaseRepoFeatureBrowse => 'Просматривайте и редактируйте файлы напрямую';
+
+  @override
+  String get showcaseRepoFeatureRemote => 'Просмотр или изменение удалённого URL';
+
+  @override
+  String get onboardingClientMode => 'Режим клиента';
+
+  @override
+  String get onboardingClientModeDescription => 'Всё, что вы ожидаете от git-клиента';
+
+  @override
+  String get onboardingClientFeatureBranch => 'Управление ветками';
+
+  @override
+  String get onboardingClientFeatureCommit => 'Ручной коммит и push';
+
+  @override
+  String get onboardingClientFeatureDiff => 'Просмотр изменений';
+
+  @override
+  String get onboardingSyncMode => 'Режим синхронизации';
+
+  @override
+  String get onboardingSyncModeDescription => 'Автоматическая фоновая синхронизация файлов';
+
+  @override
+  String get onboardingSyncFeatureAutoCommit => 'Авто-коммит и push';
+
+  @override
+  String get onboardingSyncFeatureBackground => 'Фоновая работа';
+
+  @override
+  String get onboardingSyncFeatureConflict => 'Простое разрешение конфликтов';
+
+  @override
+  String get onboardingFileExplorer => 'Проводник';
+
+  @override
+  String get onboardingBrowseFeatureHidden => 'Просмотр скрытых файлов';
+
+  @override
+  String get onboardingBrowseFeatureLog => 'Просмотр git-лога';
+
+  @override
+  String get onboardingBrowseFeatureIgnore => 'Снятие с отслеживания и игнорирование файлов';
+
+  @override
+  String get onboardingCodeEditor => 'Редактор кода';
+
+  @override
+  String get onboardingEditFeatureSyntax => 'Подсветка синтаксиса';
+
+  @override
+  String get onboardingEditFeatureAutosave => 'Автосохранение';
+
+  @override
+  String get onboardingEditFeatureExperimental => 'Экспериментальная функция';
+
+  @override
+  String get onboardingNotificationDescription => 'Уведомления информируют вас о:';
+
+  @override
+  String get onboardingNotificationFeatureSync => 'Обновлениях статуса синхронизации';
+
+  @override
+  String get onboardingNotificationFeatureConflict => 'Предупреждениях о конфликтах слияния';
+
+  @override
+  String get onboardingNotificationFeatureBug => 'Уведомлениях об ошибках';
+
+  @override
+  String get onboardingNotificationDefault => 'Все уведомления по умолчанию отключены.';
+
+  @override
+  String get onboardingFileAccessDescription => 'Доступ к файлам необходим для:';
+
+  @override
+  String get onboardingFileAccessFeatureSync => 'Синхронизации вашего репозитория';
+
+  @override
+  String get onboardingFileAccessFeatureReadWrite => 'Чтения и записи файлов';
+
+  @override
+  String get onboardingFileAccessFeatureDirectory => 'Доступа к выбранной вами папке';
+
+  @override
+  String get onboardingPremiumFeatures => 'Премиум-функции';
+
+  @override
+  String get onboardingWelcomeTitle => 'Лёгкая синхронизация файлов';
+
+  @override
+  String get onboardingWelcomeDescWorks => 'Работает\n';
+
+  @override
+  String get onboardingWelcomeDescBackground => 'в фоне,\n';
+
+  @override
+  String get onboardingWelcomeDescYourWork => 'ваша работа\n';
+
+  @override
+  String get onboardingWelcomeDescFocus => 'всегда в фокусе';
+
+  @override
+  String get onboardingChooseYourFocus => 'Выберите фокус';
+
+  @override
+  String get onboardingChangeLaterInSettings => 'Вы сможете изменить это позже в настройках';
+
+  @override
+  String get onboardingBrowseEditTitle => 'Обзор и редактирование';
+
+  @override
+  String get onboardingBrowseEditSubtitle => 'Встроенные инструменты для ваших файлов';
+
+  @override
+  String get onboardingAlmostThereTitle => 'Почти готово!';
+
+  @override
+  String get onboardingAlmostThereSubtitle => 'Вот что дальше:';
+
+  @override
+  String get onboardingStepAuthenticate => 'Аутентифицируйтесь через вашего Git-провайдера';
+
+  @override
+  String get onboardingStepClone => 'Клонируйте репозиторий на устройство';
+
+  @override
+  String get onboardingStepSyncSettings => 'Настройте параметры синхронизации';
+
+  @override
+  String get onboardingStepWiki => 'Загляните в wiki, если нужна помощь';
+
+  @override
+  String get onboardingStepAllSet => 'И вы готовы!';
+
+  @override
+  String get onboardingAuthTitle => 'Аутентификация';
+
+  @override
+  String get onboardingAuthSubtitle => 'Аутентифицируйтесь через вашего git-провайдера';
+
+  @override
+  String get onboardingLaunchWiki => 'Открыть wiki';
+
+  @override
+  String get onboardingHowYouFoundUsTitle => 'Как вы узнали о GitSync?';
+
+  @override
+  String get onboardingHowYouFoundUsSubtitle => 'Помогите нам понять, откуда приходят наши пользователи (выберите все подходящие варианты)';
+
+  @override
+  String get sourceReddit => 'Reddit';
+
+  @override
+  String get sourceYoutube => 'YouTube';
+
+  @override
+  String get sourceDiscord => 'Discord';
+
+  @override
+  String get sourceMedium => 'Medium';
+
+  @override
+  String get sourceGoogle => 'Google Search';
+
+  @override
+  String get sourceGithubFdroid => 'GitHub / F-Droid';
+
+  @override
+  String get sourceStore => 'Play Store / App Store';
+
+  @override
+  String get sourceWordOfMouth => 'Сарафанное радио';
+
+  @override
+  String get sourceAdvertisements => 'Реклама';
+
+  @override
+  String get sourceObsidian => 'Плагин Git для Obsidian';
+
+  @override
+  String get sourceAiSearch => 'Поиск ИИ (ChatGPT, Claude, Grok)';
+
+  @override
+  String get sourceOther => 'Другое';
+
+  @override
+  String get sourceOtherHint => 'Укажите, где';
+
+  @override
+  String get currentBranch => 'Текущая ветка';
 
   @override
   String get detachedHead => 'Отсоединенная HEAD';
 
   @override
+  String get unbornBranch => 'Нерождённая ветка';
+
+  @override
   String get commitsNotFound => 'Коммиты не найдены…';
 
   @override
-  String get repoNotFound => 'Коммиты не найдены…';
+  String get filesNotFound => 'No files found…';
+
+  @override
+  String get repoNotFound => 'Репозиторий не найден…';
 
   @override
   String get committed => 'зафиксировано';
@@ -423,33 +838,53 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deletions => '%s --';
 
   @override
+  String get modifyRemoteUrl => 'Изменить удалённый URL';
+
+  @override
+  String get modify => 'Изменить';
+
+  @override
+  String get remoteUrl => 'URL репозитория';
+
+  @override
+  String get setRemoteUrl => 'Установить удалённый URL';
+
+  @override
+  String get launchInBrowser => 'Открыть в браузере';
+
+  @override
   String get auth => 'АВТОРИЗАЦИЯ';
 
   @override
-  String get gitDirPathHint => '/storage/emulated/0/…';
+  String get openFileExplorer => 'Обзор и редактирование';
 
   @override
-  String get openFileExplorer => 'Browse & Edit';
+  String get syncSettings => 'Настройки синхронизации';
 
   @override
-  String get syncSettings => 'Sync Settings';
+  String get enableApplicationObserver => 'Настройки синхронизации приложения';
 
   @override
-  String get enableApplicationObserver => 'Настройки автосинхронизации';
+  String get appSyncDescription => 'Автоматическая синхронизация при открытии или закрытии выбранного приложения';
 
   @override
-  String get accessibilityServiceDisclosureTitle => 'Раскрытие информации о службе специальных возможностей';
+  String get appSyncIosDescription => 'Автоматическая синхронизация при открытии или закрытии GitSync';
+
+  @override
+  String get iosAppSyncDocsLinkText => 'Синхронизировать при открытии/закрытии других приложений';
+
+  @override
+  String get accessibilityServiceDisclosureTitle => 'Служба спец. возможностей';
 
   @override
   String get accessibilityServiceDisclosureMessage =>
       'Для улучшения вашего опыта\nGitSync использует службу специальных возможностей Android для обнаружения открытия или закрытия приложений.\n\nЭто помогает нам предоставить персонализированные функции без сохранения или передачи данных.\n\nᴘᴏᴊᴀʟᴜʏsᴛᴀ ᴠᴋʟᴊuᴄʜɪᴛᴇ ɢɪᴛsʏɴᴄ ɴᴀ sʟᴇᴅᴜʏsᴄʜᴇᴍ ᴇᴋʀᴀɴᴇ';
 
   @override
-  String get accessibilityServiceDescription =>
-      'Для улучшения вашего опыта GitSync использует службу специальных возможностей Android для обнаружения открытия или закрытия приложений. Это помогает нам предоставить персонализированные функции без сохранения или передачи данных.\n\nКлючевые моменты:\nЦель: Мы используем эту службу исключительно для улучшения вашего опыта работы с приложением.\nКонфиденциальность: Никакие данные не сохраняются и не отправляются в другие места.\nКонтроль: Вы можете отключить эти разрешения в любое время в настройках устройства.';
+  String get search => 'Поиск';
 
   @override
-  String get search => 'Поиск';
+  String get searchEllipsis => 'Поиск…';
 
   @override
   String get applicationNotSet => 'Выбрать приложение(я)';
@@ -470,39 +905,73 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncOnAppOpened => 'Синхронизация при открытии приложения(й)';
 
   @override
+  String get iosSyncOnAppClosed => 'Синхронизация при закрытии GitSync';
+
+  @override
+  String get iosSyncOnAppOpened => 'Синхронизация при открытии GitSync';
+
+  @override
   String get scheduledSyncSettings => 'Настройки запланированной синхронизации';
 
   @override
-  String get sync => 'Синхронизация';
+  String get scheduledSyncDescription => 'Автоматическая периодическая синхронизация в фоне';
 
   @override
-  String get dontSync => 'Не синхронизировать';
+  String get tabHome => 'Главная';
 
   @override
   String get iosDefaultSyncRate => 'когда iOS позволяет';
 
   @override
-  String get aboutEvery => '~каждые';
+  String get every => 'каждые';
+
+  @override
+  String get scheduledSync => 'Запланированная синхронизация';
+
+  @override
+  String get custom => 'Пользовательский';
+
+  @override
+  String get interval15min => '15 мин';
+
+  @override
+  String get interval30min => '30 мин';
+
+  @override
+  String get interval1hour => '1 ч';
+
+  @override
+  String get interval6hours => '6 ч';
+
+  @override
+  String get interval12hours => '12 ч';
+
+  @override
+  String get interval1day => '1 день';
+
+  @override
+  String get interval1week => '1 нед';
+
+  @override
+  String get minutes => 'мин.';
+
+  @override
+  String get hours => 'ч.';
+
+  @override
+  String get days => 'дн.';
+
+  @override
+  String get weeks => 'нед.';
 
   @override
   String get enhancedScheduledSync => 'Расширенная запланированная синхронизация';
 
   @override
-  String get enhancedScheduledSyncMsg1 =>
-      'В отличие от базовой синхронизации, эта функция использует расширенные фоновые обновления для более частой и надежной доставки свежих данных.';
+  String get quickSyncSettings => 'Настройки быстрой синхронизации';
 
   @override
-  String get enhancedScheduledSyncMsg2 =>
-      'Синхронизируйте ваши репозитории в фоне так часто, как раз в минуту, даже когда приложение закрыто!\n\nБез усилий, непрерывные обновления означают, что ваши репозитории всегда готовы, когда вы готовы.';
-
-  @override
-  String get enhancedScheduledSyncNote => 'Примечание: Фоновая синхронизация может быть затронута режимами энергосбережения и \"Не беспокоить\".';
-
-  @override
-  String get quickSyncSettings => 'Quick Sync Settings';
-
-  @override
-  String get tileSyncSettings => 'Настройки синхронизации плитки';
+  String get quickSyncDescription => 'Синхронизация через настраиваемые плитки, ярлыки или виджеты';
 
   @override
   String get otherSyncSettings => 'Другие настройки синхронизации';
@@ -514,31 +983,61 @@ class AppLocalizationsRu extends AppLocalizations {
   String get useForTileManualSync => 'Использовать для ручной синхронизации плитки';
 
   @override
-  String get useForShortcutSync => 'Use for Sync Shortcut';
+  String get useForShortcutSync => 'Использовать для ярлыка синхронизации';
 
   @override
-  String get useForShortcutManualSync => 'Use for Manual Sync Shortcut';
+  String get useForShortcutManualSync => 'Использовать для ярлыка ручной синхронизации';
 
   @override
-  String get useForWidgetSync => 'Use for Sync Widget';
+  String get useForWidgetSync => 'Использовать для виджета синхронизации';
 
   @override
-  String get useForWidgetManualSync => 'Use for Manual Sync Widget';
+  String get useForWidgetManualSync => 'Использовать для виджета ручной синхронизации';
+
+  @override
+  String get remoteAuthMismatchTitle => 'Авторизация не подходит для этого репозитория';
+
+  @override
+  String get remoteAuthMismatchUsesSsh => 'Этот репозиторий использует SSH — нажмите для смены';
+
+  @override
+  String get remoteAuthMismatchUsesHttps => 'Этот репозиторий использует HTTPS или OAuth — нажмите для смены';
 
   @override
   String get selectYourGitProviderAndAuthenticate => 'Выберите вашего провайдера git и авторизуйтесь';
 
   @override
-  String get oauthProviders => 'oAuth Providers';
+  String get oauthProviders => 'Провайдеры OAuth';
 
   @override
-  String get gitProtocols => 'Git Protocols';
+  String get gitProtocols => 'Протоколы Git';
 
   @override
   String get oauthNoAffiliation => 'Авторизация через третьи стороны;\nникакой принадлежности или одобрения не подразумевается.';
 
   @override
-  String get oauth => 'oauth';
+  String get replacesExistingAuth => 'Заменяет существующую\nаутентификацию контейнера';
+
+  @override
+  String get oauth => 'OAuth';
+
+  @override
+  String get copyFromContainer => 'Копировать из контейнера';
+
+  @override
+  String get or => 'или';
+
+  @override
+  String get enterPAT => 'Введите Personal Access Token';
+
+  @override
+  String get usePAT => 'Использовать PAT';
+
+  @override
+  String get oauthAllRepos => 'OAuth (Все репозитории)';
+
+  @override
+  String get oauthScoped => 'OAuth (Ограниченный)';
 
   @override
   String get ensureTokenScope => 'Убедитесь, что ваш токен включает область \"repo\" для полной функциональности.';
@@ -565,7 +1064,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get privKey => 'приватный ключ';
 
   @override
-  String get passphrase => 'Passphrase';
+  String get passphrase => 'Парольная фраза';
 
   @override
   String get privateKey => 'Приватный ключ';
@@ -580,13 +1079,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get generateKeys => 'сгенерировать ключи';
 
   @override
-  String get confirmKeySaved => 'подтвердить сохранение публичного ключа';
+  String get confirmKeySaved => 'подтвердить сохранение ключа';
 
   @override
   String get copiedText => 'Текст скопирован!';
 
   @override
-  String get confirmPrivKeyCopy => 'Подтвердить копирование приватного ключа';
+  String get confirmPrivKeyCopy => 'Подтвердить копирование ключа';
 
   @override
   String get confirmPrivKeyCopyMsg =>
@@ -610,6 +1109,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clone => 'клонировать';
+
+  @override
+  String get chooseHowToClone => 'Выберите способ клонирования:';
+
+  @override
+  String get directCloningMsg => 'Прямое клонирование: клонирует репозиторий в выбранную папку';
+
+  @override
+  String get nestedCloningMsg => 'Вложенное клонирование: создаёт новую папку с именем репозитория внутри выбранной';
+
+  @override
+  String get directClone => 'Прямое клонирование';
+
+  @override
+  String get nestedClone => 'Вложенное клонирование';
 
   @override
   String get gitRepoUrlHint => 'https://git.abc/xyz.git';
@@ -651,34 +1165,59 @@ class AppLocalizationsRu extends AppLocalizations {
   String get confirmCloneOverwriteAction => 'Перезаписать';
 
   @override
-  String get repositorySettings => 'Repository Settings';
+  String get repoSearchLimits => 'Ограничения поиска';
+
+  @override
+  String get repoSearchLimitsDescription =>
+      'Поиск проверяет только первые 100 репозиториев. Если нужный не найден, клонируйте напрямую по HTTPS или SSH.';
+
+  @override
+  String get advancedOptions => 'Дополнительные настройки';
+
+  @override
+  String get shallowClone => 'Поверхностное клонирование (глубина)';
+
+  @override
+  String get bareClone => 'Bare Clone';
+
+  @override
+  String get cloneDepthPlaceholder => 'полный';
+
+  @override
+  String get repositorySettings => 'Настройки репозитория';
 
   @override
   String get settings => 'Настройки';
 
   @override
-  String get signedCommitsLabel => 'Signed Commits';
+  String get signedCommitsLabel => 'Подписанные коммиты';
 
   @override
-  String get signedCommitsDescription => 'sign commits to verify your identity';
+  String get signedCommitsDescription => 'подписывать коммиты для подтверждения личности';
 
   @override
-  String get importCommitKey => 'Import Key';
+  String get importCommitKey => 'Импортировать ключ';
 
   @override
-  String get commitKeyImported => 'Key Imported';
+  String get commitKeyImported => 'Ключ импортирован';
 
   @override
-  String get useSshKey => 'Use AUTH Key for Commit Signing';
+  String get useSshKey => 'Использовать ключ AUTH для подписи коммитов';
 
   @override
   String get syncMessageLabel => 'Сообщение синхронизации';
+
+  @override
+  String get defaultSyncMessageLabel => 'Сообщение синхронизации по умолчанию';
 
   @override
   String get syncMessageDescription => 'используйте %s для даты и времени';
 
   @override
   String get syncMessageTimeFormatLabel => 'Формат времени сообщения синхронизации';
+
+  @override
+  String get defaultSyncMessageTimeFormatLabel => 'Формат времени сообщения синхронизации';
 
   @override
   String get syncMessageTimeFormatDescription => 'Использует стандартный синтаксис форматирования даты и времени';
@@ -693,13 +1232,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authorNameLabel => 'имя автора';
 
   @override
+  String get defaultAuthorNameLabel => 'имя автора по умолчанию';
+
+  @override
+  String get authorNameDescription => 'используется для вашей идентификации в истории коммитов';
+
+  @override
   String get authorName => 'IvanPetrov12';
 
   @override
   String get authorEmailLabel => 'email автора';
 
   @override
+  String get defaultAuthorEmailLabel => 'email автора по умолчанию';
+
+  @override
+  String get authorEmailDescription => 'прикрепляется к вашим коммитам для указания авторства';
+
+  @override
   String get authorEmail => 'ivan12@petrov.com';
+
+  @override
+  String get postFooterLabel => 'подвал';
+
+  @override
+  String get postFooterDescription => 'добавляется к issues, комментариям и pull request, которые вы создаёте';
+
+  @override
+  String get postFooterDialogInfo =>
+      'Этот текст автоматически добавляется в конец issues, комментариев и pull request, которые вы создаёте. Вы можете изменить или удалить его в настройках вашего репозитория.\n\nЗначение по умолчанию для новых репозиториев можно задать в глобальных настройках в разделе «По умолчанию для репозиториев».';
 
   @override
   String get gitIgnore => '.gitignore';
@@ -723,28 +1284,61 @@ class AppLocalizationsRu extends AppLocalizations {
   String get disableSsl => 'Отключить SSL';
 
   @override
-  String get disableSslPromptTitle => 'Disable SSL?';
+  String get disableSslDescription => 'Отключить безопасное соединение для HTTP-репозиториев';
 
   @override
-  String get disableSslPromptMsg => 'The address you cloned starts with \"http\" (not secure). Disabling SSL will match the URL but reduce security.';
+  String get disableSslPromptTitle => 'Отключить SSL?';
 
   @override
-  String get proceedAnyway => 'Proceed anyway?';
+  String get disableSslPromptMsg => 'Адрес начинается с \"http\" (небезопасно). Отключение SSL сделает URL совместимым, но снизит безопасность.';
 
   @override
-  String get moreOptions => 'Дополнительные параметры';
+  String get optimisedSync => 'Оптимизированная синхронизация';
+
+  @override
+  String get optimisedSyncDescription => 'Интеллектуальное сокращение операций синхронизации';
+
+  @override
+  String get proceedAnyway => 'Всё равно продолжить?';
+
+  @override
+  String get moreOptions => 'Ещё опции';
+
+  @override
+  String get untrackAll => 'Снять всё с отслеживания';
 
   @override
   String get globalSettings => 'Глобальные настройки';
 
   @override
+  String get darkMode => 'Тёмная\nтема';
+
+  @override
+  String get lightMode => 'Светлая\nтема';
+
+  @override
+  String get system => 'Системная';
+
+  @override
   String get language => 'Язык';
 
   @override
-  String get browseEditDir => 'Browse & Edit Directory';
+  String get browseEditDir => 'Каталог для обзора и редактирования';
+
+  @override
+  String get enableLineWrap => 'Включить перенос строк в редакторах';
+
+  @override
+  String get excludeFromRecents => 'Исключить из недавних';
 
   @override
   String get backupRestoreTitle => 'Восстановление зашифрованной конфигурации';
+
+  @override
+  String get encryptedBackup => 'Зашифрованная копия';
+
+  @override
+  String get encryptedRestore => 'Зашифрованное восстановление';
 
   @override
   String get backup => 'Резервная копия';
@@ -753,43 +1347,62 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restore => 'Восстановить';
 
   @override
-  String get selectBackupLocation => 'Select location to save backup';
+  String get selectBackupLocation => 'Выберите место для сохранения';
 
   @override
   String get backupFileTemplate => 'backup_%s.gsbak';
 
   @override
-  String get enterPassword => 'Введите пароль';
+  String get enterPassword => 'Введите пароль %s';
 
   @override
   String get invalidPassword => 'Неверный пароль';
 
   @override
-  String get community => 'Community';
+  String get community => 'Сообщество';
 
   @override
-  String get guides => 'Guides';
+  String get guides => 'Руководства';
 
   @override
   String get documentation => 'Руководства и Wiki';
 
   @override
-  String get viewDocumentation => 'Просмотреть руководства и Wiki';
+  String get viewDocumentation => 'Руководства и Wiki';
 
   @override
   String get requestAFeature => 'Запросить функцию';
 
   @override
+  String get sponsorCheckFailedTitle => 'Sponsor Check Failed';
+
+  @override
+  String get sponsorCheckFailedMessage => 'We could not reach GitHub to check your sponsorship. Check your connection and try again.';
+
+  @override
+  String get sponsorCheckRejectedMessage => 'GitHub rejected the linked account. Please sign in again.';
+
+  @override
+  String get sponsorNotFoundTitle => 'No Sponsorship Found';
+
+  @override
+  String get sponsorNotFoundMessage =>
+      'This GitHub account is not in the sponsor list. A new sponsorship can take up to a day to become active in the app.';
+
+  @override
+  String get becomeASponsor => 'Become A Sponsor';
+
+  @override
   String get contributeTitle => 'Поддержите нашу работу';
 
   @override
-  String get improveTranslations => 'Improve Translations';
+  String get improveTranslations => 'Улучшить переводы';
 
   @override
   String get joinTheDiscussion => 'Присоединиться к Discord';
 
   @override
-  String get noLogFilesFound => 'No log files found!';
+  String get noLogFilesFound => 'Файлы журналов не найдены!';
 
   @override
   String get guidedSetup => 'Пошаговая настройка';
@@ -798,7 +1411,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get uiGuide => 'Руководство по интерфейсу';
 
   @override
-  String get viewPrivacyPolicy => 'Политика конфиденциальности';
+  String get viewPrivacyPolicy => 'Конфиденциальность';
 
   @override
   String get viewEula => 'Условия использования (EULA)';
@@ -807,58 +1420,152 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareLogs => 'Поделиться логами';
 
   @override
-  String get logsEmailSubjectTemplate => 'GitSync Logs (%s)';
+  String get logsEmailSubjectTemplate => 'Журналы GitSync (%s)';
 
   @override
   String get logsEmailRecipient => 'bugsviscouspotential@gmail.com';
 
   @override
-  String get file => 'File';
+  String get repositoryDefaults => 'Стандартные настройки репозитория';
 
   @override
-  String get folder => 'Folder';
+  String get miscellaneous => 'Разное';
 
   @override
-  String get directory => 'Directory';
+  String get dangerZone => 'Опасная зона';
 
   @override
-  String get confirmFileDirDeleteTitle => 'Confirm %s Deletion';
+  String get file => 'Файл';
 
   @override
-  String get confirmFileDirDeleteMsg => 'Are you sure you want to delete the %s \"%s\" %s?';
+  String get folder => 'Папка';
 
   @override
-  String get deleteMultipleSuffix => 'and %s more and their contents';
+  String get directory => 'Каталог';
 
   @override
-  String get deleteSingularSuffix => 'and it\'s contents';
+  String get confirmFileDirDeleteTitle => 'Confirm Deletion';
 
   @override
-  String get createAFile => 'Create a File';
+  String get confirmFileDirDeleteMsg => 'Вы уверены, что хотите удалить %s «%s» %s?';
 
   @override
-  String get fileName => 'File Name';
+  String get deleteMultipleSuffix => 'и %s других и их содержимое';
 
   @override
-  String get createADir => 'Create a Directory';
+  String get deleteSingularSuffix => 'и его содержимое';
 
   @override
-  String get dirName => 'Folder Name';
+  String get createAFile => 'Создать файл';
 
   @override
-  String get renameFileDir => 'Rename %s';
+  String get fileName => 'Имя файла';
 
   @override
-  String get fileTooLarge => 'File larger than %s lines';
+  String get createADir => 'Создать папку';
 
   @override
-  String get readOnly => 'Read-Only';
+  String get dirName => 'Имя папки';
 
   @override
-  String get experimental => 'Experimental';
+  String get renameFileDir => 'Переименовать %s';
 
   @override
-  String get experimentalMsg => 'Use at your own risk';
+  String get fileTooLarge => 'Файл больше %s строк';
+
+  @override
+  String get readOnly => 'Только чтение';
+
+  @override
+  String get cut => 'Вырезать';
+
+  @override
+  String get copy => 'Копировать';
+
+  @override
+  String get paste => 'Вставить';
+
+  @override
+  String get experimental => 'Экспериментально';
+
+  @override
+  String get experimentalMsg => 'Используйте на свой страх и риск';
+
+  @override
+  String get codeEditorLimits => 'Ограничения редактора кода';
+
+  @override
+  String get codeEditorLimitsDescription =>
+      'Редактор предоставляет базовое редактирование. Если вы нашли ошибку, сообщите через соответствующие опции.';
+
+  @override
+  String get openFile => 'Открыть файл';
+
+  @override
+  String get openFileDescription => 'Предпросмотр/редактирование содержимого';
+
+  @override
+  String get viewGitLog => 'просмотреть git лог';
+
+  @override
+  String get viewGitLogDescription => 'Просмотреть полную историю git';
+
+  @override
+  String get openInTextastic => 'Open in Textastic';
+
+  @override
+  String get openInTextasticDescription => 'Open file in Textastic app';
+
+  @override
+  String get ignoreUntrack => '.gitignore + Снять с отслеживания';
+
+  @override
+  String get ignoreUntrackDescription => 'Добавить в .gitignore и снять с отслеживания';
+
+  @override
+  String get excludeUntrack => '.git/info/exclude + Снять с отслеживания';
+
+  @override
+  String get excludeUntrackDescription => 'Добавить в локальный файл исключений и снять с отслеживания';
+
+  @override
+  String get ignoreOnly => 'Только добавить в .gitignore';
+
+  @override
+  String get ignoreOnlyDescription => 'Только добавить файлы в .gitignore';
+
+  @override
+  String get excludeOnly => 'Только добавить в .git/info/exclude';
+
+  @override
+  String get excludeOnlyDescription => 'Только добавить в локальный файл исключений';
+
+  @override
+  String get untrack => 'Снять с отслеживания файл(ы)';
+
+  @override
+  String get untrackDescription => 'Снять указанные файлы с отслеживания';
+
+  @override
+  String get selected => 'выбрано';
+
+  @override
+  String get ignoreAndUntrack => 'Игнорировать и снять с отслеживания';
+
+  @override
+  String get open => 'Открыть';
+
+  @override
+  String get fileDiff => 'Разница файлов';
+
+  @override
+  String get openEditFile => 'Открыть/Редактировать файл';
+
+  @override
+  String get filesChanged => 'файл(ов) изменено';
+
+  @override
+  String get commits => 'коммитов';
 
   @override
   String get defaultContainerName => 'псевдоним';
@@ -894,14 +1601,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get confirmRepositoryDeleteMessage => 'Вы уверены, что хотите удалить репозиторий \"%s\" и его содержимое?';
 
   @override
-  String get submodulesFoundTitle => 'Submodules Found';
+  String get submodulesFoundTitle => 'Подмодули найдены';
 
   @override
   String get submodulesFoundMessage =>
-      'The repository you added contains submodules. Would you like to automatically add them as separate repositories in the app?\n\nThis is a premium feature.';
+      'Добавленный репозиторий содержит подмодули. Хотите добавить их как отдельные репозитории?\n\nЭто премиум-функция.';
 
   @override
-  String get submodulesFoundAction => 'Add Submodules';
+  String get submodulesFoundAction => 'Добавить подмодули';
+
+  @override
+  String get addRemote => 'Добавить репозиторий';
+
+  @override
+  String get deleteRemote => 'Удалить репозиторий';
+
+  @override
+  String get renameRemote => 'Переименовать репозиторий';
+
+  @override
+  String get remoteName => 'Имя репозитория';
+
+  @override
+  String get confirmDeleteRemote => 'Вы уверены, что хотите удалить репозиторий «%s»?';
+
+  @override
+  String get orEnterManually => 'или ввести вручную';
+
+  @override
+  String get createOnProvider => 'Создать на %s';
 
   @override
   String get confirmBranchCheckoutTitle => 'Переключиться на ветку?';
@@ -931,7 +1659,349 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createBranchBasedOn => 'На основе';
 
   @override
-  String get attemptAutoFix => 'Попытаться автоисправление?';
+  String get renameBranch => 'Переименовать ветку';
+
+  @override
+  String get deleteBranch => 'Удалить ветку?';
+
+  @override
+  String get confirmDeleteBranchMsg => 'Вы уверены, что хотите удалить ветку «%s»?';
+
+  @override
+  String get menuAmendCommit => 'Исправить коммит';
+
+  @override
+  String get menuAmendCommitDesc => 'Изменить сообщение или содержимое последнего коммита';
+
+  @override
+  String get menuUndoCommit => 'Отменить коммит';
+
+  @override
+  String get menuUndoCommitDesc => 'Отменить этот коммит, но оставить изменения в индексе';
+
+  @override
+  String get menuResetToCommit => 'Сбросить к коммиту';
+
+  @override
+  String get menuResetToCommitDesc => 'Отбросить все коммиты после этого';
+
+  @override
+  String get menuCheckoutCommit => 'Переключиться на коммит';
+
+  @override
+  String get menuCheckoutCommitDesc => 'Переключиться на этот коммит (detached HEAD)';
+
+  @override
+  String get menuRevertCommit => 'Откатить изменения коммита';
+
+  @override
+  String get menuRevertCommitDesc => 'Создать новый коммит, отменяющий эти изменения';
+
+  @override
+  String get menuCreateBranch => 'Создать ветку из коммита';
+
+  @override
+  String get menuCreateBranchDesc => 'Создать новую ветку из этого коммита';
+
+  @override
+  String get menuCreateTag => 'Создать тег';
+
+  @override
+  String get menuCreateTagDesc => 'Создать тег на этом коммите';
+
+  @override
+  String get menuCherryPick => 'Cherry Pick коммита';
+
+  @override
+  String get menuCherryPickDesc => 'Применить этот коммит на текущую ветку';
+
+  @override
+  String get menuSelectCommits => 'Выбрать коммиты';
+
+  @override
+  String get menuSelectCommitsDesc => 'Выбрать несколько коммитов для пакетных операций';
+
+  @override
+  String get menuCopySha => 'Копировать SHA';
+
+  @override
+  String get menuCopyShaDesc => 'Скопировать полный хеш коммита в буфер обмена';
+
+  @override
+  String get menuCopyTag => 'Копировать тег';
+
+  @override
+  String get menuCopyTagDesc => 'Скопировать имя тега в буфер обмена';
+
+  @override
+  String get menuViewOnProvider => 'Открыть на %s';
+
+  @override
+  String get menuViewOnProviderDesc => 'Открыть этот коммит в браузере';
+
+  @override
+  String get createBranchFromCommit => 'Создать ветку из коммита';
+
+  @override
+  String get createBranchFromCommitMsg => 'Создать новую ветку начиная с коммита %s.';
+
+  @override
+  String get checkoutCommit => 'Переключиться на коммит';
+
+  @override
+  String get checkoutCommitMsg => 'Это переведёт вас в состояние detached HEAD на коммите';
+
+  @override
+  String get checkoutCommitDetachedWarning => 'Вы не будете ни на какой ветке. Создайте новую ветку, чтобы сохранить изменения.';
+
+  @override
+  String get createTagOnCommit => 'Создать тег';
+
+  @override
+  String get createTagOnCommitMsg => 'Создать тег на коммите %s.';
+
+  @override
+  String get tagName => 'Имя тега';
+
+  @override
+  String get revertCommit => 'Откатить коммит';
+
+  @override
+  String get revertCommitMsg => 'Откатить изменения, внесённые коммитом';
+
+  @override
+  String get revertCommitWarning => 'Будет создан новый коммит, отменяющий изменения.';
+
+  @override
+  String get revert => 'Откатить';
+
+  @override
+  String get amendCommit => 'Исправить коммит';
+
+  @override
+  String get amendCommitMsg => 'Изменить сообщение коммита';
+
+  @override
+  String get amendCommitWarning => 'Это перезапишет коммит. Может потребоваться force push, если этот коммит уже был отправлен.';
+
+  @override
+  String get amend => 'Исправить';
+
+  @override
+  String get undoCommit => 'Отменить коммит';
+
+  @override
+  String get undoCommitMsg => 'Отменить коммит';
+
+  @override
+  String get undoCommitWarning => 'Коммит будет удалён, но ваши изменения останутся в индексе.';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get resetToCommit => 'Сбросить к коммиту';
+
+  @override
+  String get resetToCommitMsg => 'Сбросить к коммиту';
+
+  @override
+  String get resetToCommitWarning =>
+      'Все коммиты после этого будут безвозвратно потеряны, а изменения в рабочей директории будут отброшены. Это действие нельзя отменить.';
+
+  @override
+  String get reset => 'Сбросить';
+
+  @override
+  String get cherryPickCommit => 'Cherry Pick коммита';
+
+  @override
+  String get cherryPickCommitMsg => 'Применить изменения из коммита';
+
+  @override
+  String get cherryPickCommitWarning => 'Это может вызвать конфликты слияния, если изменения пересекаются с целевой веткой.';
+
+  @override
+  String get cherryPickTargetBranch => 'Целевая ветка';
+
+  @override
+  String get cherryPick => 'Cherry Pick';
+
+  @override
+  String get cherryPickCommits => 'Cherry Pick коммитов';
+
+  @override
+  String get cherryPickCommitsMsg => 'Применить изменения из %s коммитов на';
+
+  @override
+  String get cherryPickCommitsWarning => 'Коммиты будут применены в хронологическом порядке. На каждом шаге возможны конфликты.';
+
+  @override
+  String get squashCommits => 'Сквош коммитов';
+
+  @override
+  String get squashCommitsMsg => 'Объединить %s коммитов в один';
+
+  @override
+  String get squashCommitsWarning => 'Это переписывает историю коммитов. Если эти коммиты уже были отправлены, потребуется force push.';
+
+  @override
+  String get squash => 'Сквош';
+
+  @override
+  String get squashCommitMessage => 'Сообщение сквоша';
+
+  @override
+  String get selectCommits => 'Выбрать коммиты';
+
+  @override
+  String get selectedCount => 'Выбрано: %s';
+
+  @override
+  String get squashRequiresConsecutive => 'Сквош требует последовательных коммитов от последнего коммита';
+
+  @override
+  String get issues => 'Задачи';
+
+  @override
+  String get issueFilterOpen => 'Открытые';
+
+  @override
+  String get issueFilterClosed => 'Закрытые';
+
+  @override
+  String get issueFilterAll => 'Все';
+
+  @override
+  String get issuesNotFound => 'Issues не найдены…';
+
+  @override
+  String get filterAuthor => 'Автор';
+
+  @override
+  String get filterLabels => 'Метки';
+
+  @override
+  String get filterAssignee => 'Ответственный';
+
+  @override
+  String get filterMilestone => 'Веха';
+
+  @override
+  String get filterProject => 'Проект';
+
+  @override
+  String get filterNone => 'Нет';
+
+  @override
+  String get filterMilestonesEmpty => 'Вехи не найдены';
+
+  @override
+  String get filterProjectsEmpty => 'Проекты не найдены';
+
+  @override
+  String get sortNewest => 'Новые';
+
+  @override
+  String get sortOldest => 'Старые';
+
+  @override
+  String get sortMostCommented => 'Больше всего комментариев';
+
+  @override
+  String get sortRecentlyUpdated => 'Недавно обновлённые';
+
+  @override
+  String get filterSidebar => 'Фильтры';
+
+  @override
+  String get filterReviewer => 'Ревьюер';
+
+  @override
+  String get pullRequests => 'Pull Request\'ы';
+
+  @override
+  String get pullRequestsNotFound => 'Pull requests не найдены…';
+
+  @override
+  String get tags => 'Теги';
+
+  @override
+  String get tagsNotFound => 'Теги не найдены…';
+
+  @override
+  String get releases => 'Релизы';
+
+  @override
+  String get releasesNotFound => 'Релизы не найдены…';
+
+  @override
+  String get preRelease => 'ПРЕ-РЕЛИЗ';
+
+  @override
+  String get draft => 'ЧЕРНОВИК';
+
+  @override
+  String get releaseAssets => 'Ассеты';
+
+  @override
+  String get noAssets => 'Нет ассетов';
+
+  @override
+  String get actions => 'Действия';
+
+  @override
+  String get actionsNotFound => 'Действия не найдены…';
+
+  @override
+  String get actionFilterAll => 'Все';
+
+  @override
+  String get actionFilterSuccess => 'Успех';
+
+  @override
+  String get actionFilterFailed => 'Ошибка';
+
+  @override
+  String get fetchFailed => 'Could not load…';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get mergeRequests => 'Merge Requests';
+
+  @override
+  String get jobs => 'Jobs';
+
+  @override
+  String get comment => 'Comment';
+
+  @override
+  String get downloading => 'Downloading…';
+
+  @override
+  String get downloadFailed => 'Download failed';
+
+  @override
+  String savedTo(Object name) {
+    return 'Saved to $name';
+  }
+
+  @override
+  String get saveArchive => 'Save archive';
+
+  @override
+  String get saveAsset => 'Save asset';
+
+  @override
+  String get useOffline => 'Use Offline';
+
+  @override
+  String get attemptAutoFix => 'Автоисправление?';
+
+  @override
+  String get troubleshooting => 'Устранение неполадок';
 
   @override
   String get youreOffline => 'Вы офлайн.';
@@ -940,31 +2010,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get someFeaturesMayNotWork => 'Некоторые функции могут не работать.';
 
   @override
+  String get unsupportedGitAttributes => 'Этот репозиторий использует git-фильтры, доступные только в версиях из магазина.';
+
+  @override
+  String get tapToOpenPlayStore => 'Нажмите для обновления.';
+
+  @override
   String get ongoingMergeConflict => 'Текущий конфликт слияния';
 
   @override
-  String get enableAccessibilityService => 'Пожалуйста, включите Git Sync в разделе \"Установленные приложения\"';
-
-  @override
-  String get networkUnavailable => 'Сеть недоступна!';
+  String get networkStallRetry => 'Слабая сеть — скоро повторим';
 
   @override
   String get networkUnavailableRetry => 'Сеть недоступна!\nGitSync повторит попытку при подключении';
+
+  @override
+  String get networkStallManual => 'Слабая сеть — попробуйте снова';
+
+  @override
+  String get networkUnavailableManual => 'Сеть недоступна — попробуйте снова';
+
+  @override
+  String get networkRetryComplete => 'Операция из очереди выполнена';
+
+  @override
+  String get failedToResolveAddressMessage => 'Не удалось связаться с сервером. Проверьте подключение к интернету или URL репозитория.';
 
   @override
   String get pullFailed => 'Получение не удалось! Пожалуйста, проверьте незафиксированные изменения и попробуйте снова.';
 
   @override
   String get reportABug => 'Сообщить об ошибке';
-
-  @override
-  String get reportBug => '<Ошибка GitSync> Нажмите, чтобы отправить отчет об ошибке';
-
-  @override
-  String get unknownError => 'Неизвестная ошибка';
-
-  @override
-  String get enableNotifications => 'Включите разрешение на уведомления для подробностей.';
 
   @override
   String get errorOccurredTitle => 'Произошла ошибка!';
@@ -976,52 +2052,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorOccurredMessagePart2 => 'В противном случае вы можете закрыть и продолжить.';
 
   @override
-  String get applicationError => 'Ошибка приложения!';
-
-  @override
-  String get missingAuthorDetailsError => 'Отсутствуют данные автора репозитория. Пожалуйста, установите ваше имя и email в настройках репозитория.';
-
-  @override
-  String get outOfMemory => 'В приложении закончилась память!';
-
-  @override
-  String get invalidRemote => 'Неверный удаленный репозиторий! Измените это в настройках';
-
-  @override
-  String get largeFile => 'Отдельные файлы размером более 50 МБ не поддерживаются!';
-
-  @override
   String get cloneFailed => 'Не удалось клонировать репозиторий!';
-
-  @override
-  String get inaccessibleDirectoryMessage => 'Недоступная папка! Пожалуйста, выберите другое расположение.';
-
-  @override
-  String get autoRebaseFailedException =>
-      'Удаленный репозиторий находится дальше локального, и мы не смогли автоматически перебазировать для вас, так как это вызвало бы обновление не fast-forward.';
-
-  @override
-  String get nonExistingException => 'Удаленная ссылка не существовала.';
-
-  @override
-  String get rejectedNodeleteException =>
-      'Обновление удаленной ссылки было отклонено, потому что удаленная сторона не поддерживает/не разрешает удаление ссылок.';
-
-  @override
-  String get rejectedException => 'Обновление удаленной ссылки было отклонено.';
-
-  @override
-  String get rejectionWithReasonException => 'Обновление удаленной ссылки было отклонено, потому что %s.';
-
-  @override
-  String get remoteChangedException =>
-      'Обновление удаленной ссылки было отклонено, потому что старый идентификатор объекта на удаленном репозитории не был таким же, как определенный ожидаемый старый объект.';
 
   @override
   String get mergingExceptionMessage => 'СЛИЯНИЕ';
 
   @override
   String get fieldCannotBeEmpty => 'Поле не может быть пустым';
+
+  @override
+  String get androidLimitedFilepathCharacters =>
+      'Проблема вызвана ограничениями Android на имена файлов. Переименуйте файлы на другом устройстве и синхронизируйте заново.\n\nНеподдерживаемые символы: \" * / : < > ? \\ |';
+
+  @override
+  String get emptyNameOrEmail => 'В конфигурации Git отсутствует имя автора или email.';
+
+  @override
+  String get errorReadingZlibStream => 'Известная проблема на некоторых устройствах. Решается последней устаревшей версией приложения.';
+
+  @override
+  String get gitObsidianFoundTitle => 'Предупреждение Obsidian Git';
+
+  @override
+  String get gitObsidianFoundMessage =>
+      'Этот репозиторий, похоже, содержит хранилище Obsidian с включённым плагином Obsidian Git.\n\nПожалуйста, отключите плагин на этом устройстве во избежание конфликтов!';
+
+  @override
+  String get gitObsidianFoundAction => 'Просмотреть документацию';
 
   @override
   String get githubIssueOauthTitle => 'Подключить GitHub для автоматических отчетов';
@@ -1031,10 +2088,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вам нужно подключить вашу учетную запись GitHub для сообщения об ошибках и отслеживания их прогресса.\nВы можете сбросить это подключение в любое время в глобальных настройках.';
 
   @override
-  String get issueReportMessage => 'Логи автоматически включаются в отчеты';
-
-  @override
-  String get includeLogs => 'Include Log File(s)';
+  String get includeLogs => 'Приложить файл(ы) журнала';
 
   @override
   String get issueReportTitleTitle => 'Заголовок';
@@ -1052,7 +2106,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get issueReportMinimalReproTitle => 'Шаги воспроизведения';
 
   @override
-  String get issueReportMinimalReproDesc => 'Минимальные шаги для воспроизведения проблемы';
+  String get issueReportMinimalReproDesc => 'Опишите шаги, приводящие к ошибке';
+
+  @override
+  String get includeLogFiles => 'Приложить файл(ы) журнала';
+
+  @override
+  String get includeLogFilesDescription =>
+      'Настоятельно рекомендуется прилагать файлы журналов.\n\nЕсли вы отключите эту опцию, скопируйте соответствующие выдержки в отчёт.\n\nЖурналы прилагать необязательно.';
 
   @override
   String get report => 'Сообщить';
@@ -1066,4 +2127,350 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trackIssue => 'Отслеживать проблему';
+
+  @override
+  String get issueDuplicateTitle => 'Already Reported';
+
+  @override
+  String get issueDuplicateMsg =>
+      'This bug has already been reported and is being tracked in an open issue. \n\nOpen the issue to follow progress, or send your report as a message there so it reaches us without creating a duplicate.';
+
+  @override
+  String get viewIssue => 'View Issue';
+
+  @override
+  String get sendMessage => 'Send As Message';
+
+  @override
+  String get issueCommentSuccessTitle => 'Message Sent';
+
+  @override
+  String get issueCommentSuccessMsg =>
+      'Your report has been added to the existing issue. Bookmark this page to track progress and respond to messages. \n\nIssues with no activity for 7 days are automatically closed.';
+
+  @override
+  String get issueCommentFailedMsg => 'Your message couldn’t be sent. Please check your connection and try again.';
+
+  @override
+  String get issueReportFailedMsg => 'Your report couldn’t be sent. Please check your connection and try again.';
+
+  @override
+  String get createNewRepository => 'Создать новый репозиторий';
+
+  @override
+  String get noGitRepoFoundMsg => 'В выбранной папке не найден git-репозиторий. Хотите создать новый здесь?';
+
+  @override
+  String get remoteSetupLaterMsg =>
+      'Будет создан локальный репозиторий.\nВыполните аутентификацию и добавьте удалённый репозиторий для включения синхронизации.';
+
+  @override
+  String get localOnlyNoRemote => 'Только локально — добавьте удалённый репозиторий для синхронизации';
+
+  @override
+  String get noRemoteConfigured => 'Удалённый репозиторий не настроен';
+
+  @override
+  String get createRemoteRepo => 'Создать удалённый репозиторий';
+
+  @override
+  String get repoName => 'Имя репозитория';
+
+  @override
+  String get repoPublic => 'Публичный';
+
+  @override
+  String get repoPrivate => 'Приватный';
+
+  @override
+  String get creatingRemoteRepo => 'Создание удалённого репозитория…';
+
+  @override
+  String get remoteRepoCreated => 'Удалённый репозиторий создан и привязан как origin';
+
+  @override
+  String get remoteRepoCreateFailed => 'Не удалось создать удалённый репозиторий';
+
+  @override
+  String get noRemoteDetectedMsg => 'У этого репозитория не настроен удалённый репозиторий. Создать его?';
+
+  @override
+  String get createAndLinkRemote => 'Создать и привязать репозиторий';
+
+  @override
+  String get createLocalOnly => 'Только локально';
+
+  @override
+  String get initMainBranch => 'Инициализировать ветку main';
+
+  @override
+  String get continueLabel => 'Продолжить';
+
+  @override
+  String get githubScopedLoginTitle => 'Шаг 1: Войти в GitHub';
+
+  @override
+  String get githubScopedLoginMsg =>
+      'Вы будете перенаправлены в GitHub для входа.\n\nВойдите с аккаунтом, у которого есть доступ к вашим репозиториям, затем авторизуйте GitSync.';
+
+  @override
+  String get githubScopedRepoTitle => 'Шаг 2: Выбрать репозитории';
+
+  @override
+  String get githubScopedRepoMsg =>
+      'Выберите, к каким репозиториям GitSync может получить доступ.\n\nКогда закончите, закройте браузер, чтобы вернуться в приложение.';
+
+  @override
+  String get issueDescription => 'Описание';
+
+  @override
+  String get issueNoDescription => 'Описание не указано';
+
+  @override
+  String get issueComments => 'Комментарии';
+
+  @override
+  String get issueNoComments => 'Пока нет комментариев';
+
+  @override
+  String get issueAddComment => 'Добавить комментарий…';
+
+  @override
+  String get issueSubmitComment => 'Отправить';
+
+  @override
+  String get issueCloseIssue => 'Закрыть issue';
+
+  @override
+  String get issueReopenIssue => 'Открыть issue заново';
+
+  @override
+  String get issueAddReaction => 'Добавить реакцию';
+
+  @override
+  String get issueWriteDisabled => 'У вас нет прав на запись';
+
+  @override
+  String get issueStateUpdated => 'Статус issue обновлён';
+
+  @override
+  String get issueCommentAdded => 'Комментарий добавлен';
+
+  @override
+  String get issueCommentFailed => 'Не удалось добавить комментарий';
+
+  @override
+  String get issueStateUpdateFailed => 'Не удалось обновить статус';
+
+  @override
+  String get issueReactionFailed => 'Не удалось обновить реакцию';
+
+  @override
+  String get issuePreview => 'Предпросмотр';
+
+  @override
+  String get issueWrite => 'Написать';
+
+  @override
+  String get issueEditSuccess => 'Issue обновлён';
+
+  @override
+  String get issueEditFailed => 'Не удалось обновить issue';
+
+  @override
+  String get createIssue => 'Создать задачу';
+
+  @override
+  String get createIssueTitle => 'Заголовок';
+
+  @override
+  String get createIssueTitleHint => 'Заголовок issue';
+
+  @override
+  String get createIssueBody => 'Описание';
+
+  @override
+  String get createIssueBodyHint => 'Опишите issue…';
+
+  @override
+  String get createIssueSubmit => 'Отправить issue';
+
+  @override
+  String get createIssueSuccess => 'Issue успешно создан';
+
+  @override
+  String get createIssueFailed => 'Не удалось создать issue';
+
+  @override
+  String get createIssueBlankIssue => 'Пустой issue';
+
+  @override
+  String get createIssueSelectTemplate => 'Выберите шаблон';
+
+  @override
+  String get createIssueRequired => 'Обязательно';
+
+  @override
+  String get createPr => 'Создать pull request';
+
+  @override
+  String get createPrTitle => 'Заголовок';
+
+  @override
+  String get createPrTitleHint => 'Заголовок pull request';
+
+  @override
+  String get createPrBody => 'Описание';
+
+  @override
+  String get createPrBodyHint => 'Опишите ваши изменения…';
+
+  @override
+  String get createPrSubmit => 'Создать pull request';
+
+  @override
+  String get createPrSuccess => 'Pull request создан';
+
+  @override
+  String get createPrFailed => 'Не удалось создать pull request';
+
+  @override
+  String get createPrBaseBranch => 'База';
+
+  @override
+  String get createPrHeadBranch => 'Сравнить';
+
+  @override
+  String get createPrSelectBranch => 'Выбрать ветку';
+
+  @override
+  String get prDescription => 'Описание';
+
+  @override
+  String get prNoDescription => 'Описание не указано';
+
+  @override
+  String get prActivity => 'Активность';
+
+  @override
+  String get prNoActivity => 'Пока нет активности';
+
+  @override
+  String get prCommits => 'Коммиты';
+
+  @override
+  String get prCommitsNotFound => 'Коммиты не найдены';
+
+  @override
+  String get prChecks => 'Проверки';
+
+  @override
+  String get prChecksNotFound => 'Проверки не найдены';
+
+  @override
+  String get prAllChecksPassed => 'Все проверки пройдены';
+
+  @override
+  String prChecksFailed(Object count) {
+    return '$count проверка(и) не пройдена';
+  }
+
+  @override
+  String get prChecksPending => 'Проверки ожидают';
+
+  @override
+  String get prFilesChanged => 'Изменённые файлы';
+
+  @override
+  String get prFilesChangedNotFound => 'Изменённые файлы не найдены';
+
+  @override
+  String get prConversation => 'Обсуждение';
+
+  @override
+  String get prApproved => 'Одобрено';
+
+  @override
+  String get prChangesRequested => 'Запрошены изменения';
+
+  @override
+  String get prCommented => 'Оставлен комментарий';
+
+  @override
+  String get prNotFound => 'Pull request не найден';
+
+  @override
+  String get prCommentAdded => 'Комментарий добавлен';
+
+  @override
+  String get prCommentFailed => 'Не удалось добавить комментарий';
+
+  @override
+  String get prReactionFailed => 'Не удалось обновить реакцию';
+
+  @override
+  String get prMentionedInPr => 'упомянут в pull request';
+
+  @override
+  String get prMentionedInIssue => 'упомянут в issue';
+
+  @override
+  String prForcePushed(Object after, Object before) {
+    return 'force-push с $before на $after';
+  }
+
+  @override
+  String get recentCommits => 'Последние коммиты';
+
+  @override
+  String get branchManagement => 'Управление ветками';
+
+  @override
+  String get providerTools => 'Инструменты провайдера';
+
+  @override
+  String get tabChat => 'Чат';
+
+  @override
+  String get tabFiles => 'Файлы';
+
+  @override
+  String get chatComingSoon => 'Функции чата скоро';
+
+  @override
+  String get chatComingSoonSubtitle => 'Взаимодействуйте с файлами через Claude Code';
+
+  @override
+  String get noRepoSetup => 'Сначала настройте репозиторий';
+
+  @override
+  String get enableAiFeatures => 'Включить функции ИИ';
+
+  @override
+  String get hideAiFeatures => 'Скрыть функции ИИ';
+
+  @override
+  String get hideAiFeaturesConfirmTitle => 'Скрыть функции ИИ?';
+
+  @override
+  String get hideAiFeaturesConfirmMsg =>
+      'Это удалит вкладку ИИ и все кнопки ИИ в приложении. Вы можете снова включить функции ИИ в любое время в глобальных настройках.';
+
+  @override
+  String get aiSetupTitle => 'Настроить ИИ';
+
+  @override
+  String get aiSetupMsg => 'Настройте поставщика ИИ для использования этой функции. Перейти в настройки ИИ?';
+
+  @override
+  String get aiAlwaysAllowSession => 'Always allow this session';
+
+  @override
+  String get aiAllowAllEdits => 'Allow all edits this session';
+
+  @override
+  String get aiRateLimited => 'Rate limited. Your chat is saved. Wait a moment, then send again to carry on.';
+
+  @override
+  String get aiStopGeneratingMsg => 'This will cancel the current response. Any partial output will be kept.';
 }

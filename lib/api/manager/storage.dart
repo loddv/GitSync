@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 enum StorageKey<T> {
   // Repo Manager
   repoman_appLocale<String?>(name: "appLocale", defaultValue: null),
+  repoman_themeMode<bool?>(name: "themeMode", defaultValue: true),
   repoman_hasGHSponsorPremium<bool>(name: "hasGHSponsorPremium", defaultValue: false),
   repoman_repoIndex<int>(name: "repoIndex", defaultValue: 0),
   repoman_tileSyncIndex<int>(name: "tileSyncIndex", defaultValue: 0),
@@ -15,8 +16,7 @@ enum StorageKey<T> {
   repoman_onboardingStep<int>(name: "onboardingStep", defaultValue: 0),
   repoman_erroring<String?>(name: "erroring", defaultValue: null),
   repoman_ghSponsorToken<String?>(name: "ghSponsorToken", defaultValue: null),
-  repoman_repoNames<List<String>>(name: "repoNames", defaultValue: <String>["main"]),
-  repoman_locks<List<String>>(name: "locks", defaultValue: <String>[]),
+  repoman_repoNames<List<String>>(name: "repoNames", defaultValue: <String>["default"]),
   repoman_showGithubAppRedirectDisclosure<bool>(name: "showGithubAppRedirectDisclosure", defaultValue: true),
   repoman_reportIssueToken<String?>(name: "reportIssueToken", defaultValue: null),
   repoman_defaultClientModeEnabled<bool>(name: "defaultClientModeEnabled", defaultValue: false),
@@ -24,11 +24,22 @@ enum StorageKey<T> {
   repoman_defaultSyncMessageTimeFormat<String>(name: "defaultSyncMessageTimeFormat", defaultValue: defaultSyncMessageTimeFormat),
   repoman_defaultAuthorName<String>(name: "defaultAuthorName", defaultValue: ""),
   repoman_defaultAuthorEmail<String>(name: "defaultAuthorEmail", defaultValue: ""),
+  repoman_defaultPostFooter<String>(name: "defaultPostFooter", defaultValue: defaultPostFooter),
   repoman_defaultRemote<String>(name: "defaultRemote", defaultValue: "origin"),
+  repoman_editorLineWrap<bool>(name: "editorLineWrap", defaultValue: true),
+  repoman_showEditorExperimentalNotice<bool>(name: "showEditorExperimentalNotice", defaultValue: true),
+  repoman_aiProvider<String?>(name: "aiProvider", defaultValue: null),
+  repoman_aiApiKey<String?>(name: "aiApiKey", defaultValue: null),
+  repoman_aiEndpoint<String?>(name: "aiEndpoint", defaultValue: null),
+  repoman_aiChatModel<String?>(name: "aiChatModel", defaultValue: null),
+  repoman_aiToolModel<String?>(name: "aiToolModel", defaultValue: null),
+  repoman_aiWandModel<String?>(name: "aiWandModel", defaultValue: null),
+  repoman_aiFeaturesEnabled<bool>(name: "aiFeaturesEnabled", defaultValue: true),
 
   // Settings Manager
   setman_authorName<String?>(name: "authorName", defaultValue: "", hasDefault: true),
   setman_authorEmail<String?>(name: "authorEmail", defaultValue: "", hasDefault: true),
+  setman_postFooter<String?>(name: "postFooter", defaultValue: defaultPostFooter, hasDefault: true),
   setman_syncMessage<String?>(name: "syncMessage", defaultValue: defaultSyncMessage, hasDefault: true),
   setman_syncMessageTimeFormat<String?>(name: "syncMessageTimeFormat", defaultValue: defaultSyncMessageTimeFormat, hasDefault: true),
   setman_remote<String?>(name: "remote", defaultValue: "origin", hasDefault: true),
@@ -50,18 +61,23 @@ enum StorageKey<T> {
   setman_gitCommitSigningKey<String?>(name: "gitCommitSigningKey", defaultValue: null),
   setman_gitCommitSigningPassphrase<String?>(name: "gitCommitSigningPassphrase", defaultValue: null),
   setman_clientModeEnabled<bool?>(name: "clientModeEnabled", defaultValue: false, hasDefault: true),
+  setman_optimisedSyncExperimental<bool>(name: "optimisedSyncExperimental", defaultValue: true),
+  setman_githubScopedOauth<bool>(name: "githubScopedOauth", defaultValue: false),
 
   // Git Manager
-  setman_lfsFilePaths<List<String>>(name: "lfsFilePaths", defaultValue: []),
   setman_recommendedAction<int?>(name: "recommendedAction", defaultValue: null),
   setman_recentCommits<List<String>>(name: "recentCommits", defaultValue: []),
   setman_conflicting<List<String>>(name: "conflicting", defaultValue: []),
   setman_uncommittedFilePaths<List<String>>(name: "uncommittedFilePaths", defaultValue: []),
   setman_stagedFilePaths<List<String>>(name: "stagedFilePaths", defaultValue: []),
+  setman_remoteUrlLink<List<String>>(name: "remoteUrlLink", defaultValue: []),
+  setman_remotes<List<String>>(name: "remotes", defaultValue: []),
   setman_branchName<String?>(name: "branchName", defaultValue: null),
   setman_branchNames<List<String>>(name: "branchNames", defaultValue: []),
   setman_disableSsl<bool>(name: "disableSsl", defaultValue: false),
-  setman_submodulePaths<List<String>>(name: "submodulePaths", defaultValue: []);
+  setman_submodulePaths<List<String>>(name: "submodulePaths", defaultValue: []),
+  setman_hasGitFilters<bool>(name: "hasGitFilters", defaultValue: false),
+  setman_pinnedShowcaseFeatures<List<String>>(name: "pinnedShowcaseFeatures", defaultValue: ["issues", "pull_requests"]);
 
   const StorageKey({required this.name, required this.defaultValue, this.hasDefault = false});
   final T defaultValue;
@@ -109,14 +125,14 @@ class Storage<T extends StorageKey> {
 
     if (N == getType<String?>() || N == getType<String>()) {
       if (null is N) {
-        return (value == "null" ? null : value) as N;
+        return (value == "null" || value == null ? null : value) as N;
       }
 
       return (value ?? defaultValue) as N;
     }
 
     if (N == getType<int?>() || N == getType<int>()) {
-      final finalValue = (value == null ? null : int.tryParse(value));
+      final finalValue = (value == "null" || value == null ? null : int.tryParse(value));
 
       if (null is N) {
         return finalValue as N;
@@ -126,7 +142,7 @@ class Storage<T extends StorageKey> {
     }
 
     if (N == getType<bool?>() || N == getType<bool>()) {
-      final finalValue = (value == null ? null : value == "true");
+      final finalValue = (value == "null" || value == null ? null : value == "true");
 
       if (null is N) {
         return finalValue as N;
@@ -136,7 +152,7 @@ class Storage<T extends StorageKey> {
     }
 
     if (N == getType<List<String>?>() || N == getType<List<String>>()) {
-      final finalValue = (value?.isEmpty == true ? null : value)?.split(",");
+      final List<String>? finalValue = (value == "null" || value == null) ? null : (value.isEmpty ? <String>[] : value.split(","));
 
       if (null is N) {
         return finalValue as N;

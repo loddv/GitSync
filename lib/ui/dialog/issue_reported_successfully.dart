@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart' as mat;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../constant/colors.dart';
 import '../../../constant/dimens.dart';
 import '../../../ui/dialog/base_alert_dialog.dart';
 import 'package:GitSync/global.dart';
 
-Future<void> showDialog(BuildContext context, String issueUrl) {
+Future<void> showDialog(BuildContext context, String issueUrl, {String? title, String? message}) {
   return mat.showDialog(
     context: context,
     barrierDismissible: false,
@@ -14,16 +13,16 @@ Future<void> showDialog(BuildContext context, String issueUrl) {
       title: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: Text(
-          t.issueReportSuccessTitle,
-          style: TextStyle(color: primaryLight, fontSize: textXL, fontWeight: FontWeight.bold),
+          title ?? context.t.issueReportSuccessTitle,
+          style: TextStyle(color: context.colours.primaryLight, fontSize: textXL, fontWeight: FontWeight.bold),
         ),
       ),
       content: SingleChildScrollView(
         child: ListBody(
           children: [
             Text(
-              t.issueReportSuccessMsg,
-              style: const TextStyle(color: primaryLight, fontWeight: FontWeight.bold, fontSize: textSM),
+              message ?? context.t.issueReportSuccessMsg,
+              style: TextStyle(color: context.colours.primaryLight, fontWeight: FontWeight.bold, fontSize: textSM),
             ),
           ],
         ),
@@ -31,8 +30,8 @@ Future<void> showDialog(BuildContext context, String issueUrl) {
       actions: <Widget>[
         TextButton(
           child: Text(
-            t.trackIssue.toUpperCase(),
-            style: TextStyle(color: primaryPositive, fontSize: textMD),
+            context.t.trackIssue.toUpperCase(),
+            style: TextStyle(color: context.colours.primaryPositive, fontSize: textMD),
           ),
           onPressed: () async {
             Navigator.of(context).canPop() ? Navigator.pop(context) : null;
